@@ -110,6 +110,12 @@ This method is called after a connection to a switch is released. In *OFMLearnin
 
 *** getModels method
 
+**** a few words on OFModel
+
++ IRIS Model Programmer usually wrap their important data using *OFModel*.
++ Using *OFModel*'s utility methods, you can save your important data into *MongoDB*.
++ By overriding *getAllRestApi* method of *OFModel* you can easily create REST APIs to manipulate your data.
+
 In most cases, a module have a central data structures that hold important information. IRIS *OFModel* class is for such data. You usually wrap your data structures with a class that inherits *OFModel*. (Of course, this is not mandatory.) 
 
 Besides, You can also export the data using REST API using by overriding *OFModel* abstract method. Because *OFMLearningMac* module does not implement *OFModel* related features, we'd like to give you and example of *OFMLinkDiscovery* module instead.
@@ -180,4 +186,3 @@ public RESTApi[] getAllRestApi() {
 Maybe the *getAllRestApi* is the only method that you need to override to implement a OFModel subclass. By that, you can export your key information to outer world by REST HTTP protocol. 
 
 We cover the REST API implementation method in depth in [[https://github.com/bjlee72/IRIS/wiki/REST-API-Programming-Guide][other wiki page]]
-
