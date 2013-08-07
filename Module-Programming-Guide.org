@@ -81,5 +81,19 @@ registerFilter(
 
 In the OFMLinkDiscovery module, you can see an example usage of *registerModule* method. As OFMLinkDiscovery module implements *ILinkDiscoveryService* interface, it register itself as an implementer module of the interface. Because of this, other modules can find and use a module that implements the *ILinkdiscoveryService* interface. 
 
-*** handleMessage
+*** handleMessage method
+
+#+BEGIN_EXAMPLE
+@Override
+public boolean handleMessage(Connection conn, MessageContext context, OFMessage msg, List<OFMessage> outgoing) {
+	return processPacketInMessage(conn, context, msg, outgoing);
+}
+#+END_EXAMPLE
+
+As you can see, *handleMessage* gets 4 arguments: connection with switch, message-handling context, Openflow message to process, and a list of outgoing messages to return to switches (which is initially empty). 
+
++ MessageContext object *context* is created per-message basis. That is, each Openflow message passed to a controller has a designated message context. 
++ *OFMessage* is a superclass of all Openflow messages. 
++ If you have messages to return to switches, just put it into the *outgoing* list. Then all the messages are sent to switches before the *msg* is passed to other modules. (But if you need the messages to be sent immediately, you should use *conn* object directly.
+
 
