@@ -1,4 +1,4 @@
-This document explains how to program a user-defined module. 
+This document explains how to program a user-defined module. To make things easier, we explain about the module programming using *OFMLearningMac* as an example. 
 
 ** OFMLearningMac Module
 
