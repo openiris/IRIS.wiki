@@ -108,9 +108,11 @@ Basically, this method is called after a connection is made between a controller
 
 This method is called after a connection to a switch is released. In *OFMLearningMac* module, this methods does nothing except for returning true.
 
-*** getModels() method
+*** getModels method
 
-In most cases, a module have a central data structures that hold important information. IRIS *OFModel* class is for such data. You usually wrap your data structures with a class that inherits *OFModel*. You can also export the data using REST API using by overriding *OFModel* abstract method. Because *OFMLearningMac* module does not implement *OFModel* related features, we'd like to give you and example of *OFMLinkDiscovery* module instead.
+In most cases, a module have a central data structures that hold important information. IRIS *OFModel* class is for such data. You usually wrap your data structures with a class that inherits *OFModel*. (Of course, this is not mandatory.) 
+
+Besides, You can also export the data using REST API using by overriding *OFModel* abstract method. Because *OFMLearningMac* module does not implement *OFModel* related features, we'd like to give you and example of *OFMLinkDiscovery* module instead.
 
 #+BEGIN_EXAMPLE
 // .. in OFMLinkDiscovery class ..
