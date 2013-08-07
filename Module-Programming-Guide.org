@@ -7,7 +7,7 @@ Maybe the easiest way to learn about to module programming is to see the impleme
 1. IRIS module should be defined as a subclass of *OFModule*
 2. you should override following methods:
  1. *initialize*
- 2. *handleMEssage*
+ 2. *handleMessage*
  3. *handleHandshakedEvent*
  4. *handleDisconnect*
  5. *getModels*
