@@ -6,6 +6,7 @@ This is IRIS main documentation page. Further documentations are added per-reque
 2. [Controller Programming Guide](https://github.com/bjlee72/IRIS/wiki/Controller-Programming-Guide)
 3. [Module Programming Guide](https://github.com/bjlee72/IRIS/wiki/Module-Programming-Guide)
 4. [REST API Programming Guide](https://github.com/bjlee72/IRIS/wiki/REST-API-Programming-Guide)
+5. [MongoDB Programming Guide](https://github.com/bjlee72/IRIS/wiki/MongoDB-Programming-Guide)
 
 ## In-depth explanation of IRIS key modules
 
