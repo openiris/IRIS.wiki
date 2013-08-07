@@ -177,5 +177,5 @@ public RESTApi[] getAllRestApi() {
 
 Maybe the *getAllRestApi* is the only method that you need to override to implement a OFModel subclass. By that, you can export your key information to outer world by REST HTTP protocol. 
 
-We cover the REST API implementation method in depth in [other wiki page](https://github.com/bjlee72/IRIS/wiki/REST-API-Programming-Guide).
+We cover the REST API implementation method in depth in [[https://github.com/bjlee72/IRIS/wiki/REST-API-Programming-Guide][other wiki page]]
 
