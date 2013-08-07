@@ -4,7 +4,7 @@ This document explains how to program a user-defined module.
 
 Maybe the easiest way to learn about to module programming is to see the implementation of MacLearning module, which is the most simple IRIS module. As the code of this module has come from the Floodlight, many of its detail is the same. But you should remember following:
 
-1. IRIS module should be defined as a subclass of OFModule
+1. IRIS module should be defined as a subclass of *OFModule*
 2. you should override following methods:
  1. *initialize*
  2. *handleMEssage*
