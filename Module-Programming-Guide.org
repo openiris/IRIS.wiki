@@ -38,7 +38,7 @@ protected void initialize() {
 }
 #+END_EXAMPLE
 
-Above call to *registerFilter* makes *OFMLearningMac* module to receive all PACKET_IN messages. The *OFMFilter.filter()* determines *m* is a message that this module should receive (true or false). In the above, *OFMFilter.filter()* always returns true. That means this module receives all the PACKET_IN message.
+Above call to *registerFilter* makes *OFMLearningMac* module to receive all PACKET_IN messages. The *OFMFilter.filter()* determines whether *m* is a message that this module should receive (true or false). In the above, *OFMFilter.filter()* always returns true. That means this module receives all the PACKET_IN messages.
 
 
 
