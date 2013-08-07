@@ -40,5 +40,46 @@ protected void initialize() {
 
 Above call to *registerFilter* makes *OFMLearningMac* module to receive all PACKET_IN messages. The *OFMFilter.filter()* determines whether *m* is a message that this module should receive (true or false). In the above, *OFMFilter.filter()* always returns true. That means this module receives all the PACKET_IN messages.
 
+Following code is from *OFMLinkDiscovery.initialize()*. 
 
+#+BEGIN_EXAMPLE
+...
+registerModule(ILinkDiscoveryService.class, this);
+
+// I will receive PACKET_IN messages selectively.
+registerFilter(
+	OFType.PACKET_IN, 
+	new OFMFilter() {
+		@Override
+		public boolean filter(OFMessage m) {
+			OFPacketIn pi = (OFPacketIn) m;
+			
+			// this checks if the Packet-In is for LLDP!
+			// This is very important to guarantee maximum performance. (-_-;)
+			if ( pi.getPacketData()[12] != (byte)0x88 || 
+                             pi.getPacketData()[13] != (byte)0xcc ){
+				// this packet is not mine!
+				return false;
+			}
+			return true;
+		}
+	}
+);
+	
+// I will receive all PORT_STATUS messages.
+registerFilter(
+	OFType.PORT_STATUS,
+	new OFMFilter() {
+		@Override
+		public boolean filter(OFMessage m) {
+			return true;
+		}
+	}
+);
+...
+#+END_EXAMPLE
+
+In the OFMLinkDiscovery module, you can see an example usage of *registerModule* method. As OFMLinkDiscovery module implements *ILinkDiscoveryService* interface, it register itself as an implementer module of the interface. Because of this, other modules can find and use a module that implements the *ILinkdiscoveryService* interface. 
+
+*** handleMessage
 
