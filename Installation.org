@@ -26,5 +26,18 @@ etri.sdn.controller.app.basic.BasicOFController.role = MASTER
 etri.sdn.controller.app.basic.BasicOFController.run = false
 #+END_EXAMPLE
 
-With above basic configuration, you probably have no problem in executing IRIS in most circumstances. But you should beware to enter correct MongoDB IP Address and port number in this configuration. After that, now you are free to go. 
+With above basic configuration, you probably have no problem in executing IRIS in most circumstances. But you should beware to enter correct MongoDB IP Address and port number in this configuration. After that, now you are free to go. Of course some part of this configuration you probably don't understand, but that's OK. You will later find the document which explains all the details of this file. 
+
+** Kick IRIS to start 
+
+There are two different types of methods to execute IRIS. One thing is to run IRIS within Eclipse, which is a good method when you are a developer who searchers for a way to use IRIS in your environment. For that, you should import the whole source tree as a part of your workspace by Import --> General --> Existing Projects into Workspace. 
+
+However, in most cases, you can run IRIS by typing a following command:
+
+#+BEGIN_EXAMPLE
+java -jar Torpedo.jar
+#+END_EXAMPLE
+
+Then you can see some diagnostic (debugging) messages coming up on your terminal screen. If something goes wrong, that's probably because your classpath and JAVA_HOME is wrongfully set. 
+
 
