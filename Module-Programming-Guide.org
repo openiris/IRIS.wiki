@@ -95,3 +95,87 @@ As you can see, *handleMessage* gets 4 arguments: connection with switch, messag
 + MessageContext object *context* is created per-message basis. That is, each Openflow message passed to a controller has a designated message context. 
 + *OFMessage* is a superclass of all Openflow messages. 
 + If you have messages to return to switches, just put it into the *outgoing* list. Then all the messages are sent to switches before the *msg* is passed to other modules. (But if you need the messages to be sent immediately, you should use *conn* object directly.
+
+Basically, this method is not only used to handle PACKET_IN message, but also used to handle every Openflow messages. Thus, you should be careful to differentiate. 
+
+If you return false in this method, the message *msg* will not pass to other module chained next to this module within the same pipeline. 
+
+*** handleHandshakedEvent method
+
+Basically, this method is called after a connection is made between a controller and a switch. Especially, after a FEATURES_REPLY message is received by a controller, this method is called. In *OFMLearningMac* module, this method does nothing except for returning true.
+
+*** handleDisconnect method
+
+This method is called after a connection to a switch is released. In *OFMLearningMac* module, this methods does nothing except for returning true.
+
+*** getModels() method
+
+In most cases, a module have a central data structures that hold important information. IRIS *OFModel* class is for such data. You usually wrap your data structures with a class that inherits *OFModel*. You can also export the data using REST API using by overriding *OFModel* abstract method. Because *OFMLearningMac* module does not implement *OFModel* related features, we'd like to give you and example of *OFMLinkDiscovery* module instead.
+
+#+BEGIN_EXAMPLE
+// .. in OFMLinkDiscovery class ..
+@Override
+public void initialize() {
+    this.links = new Links(this);
+    // ...
+}
+
+@Override
+public OFModel[] getModels() {
+    return new OFModel[] { this.links; }
+}
+#+END_EXAMPLE
+
+In *getModels()* method, you return the array of *OFModel* objects. In the above example, *getModels* return an array of Links object (actually, the array size is one). 
+
+*Links* is a subclass of *OFModel*. The *Links* class is defined in *etri.sdn.controller.module.linkdiscovery.Links.java*. 
+In the class, you can find following code. 
+
+#+BEGIN_EXAMPLE
+// ...
+private RESTApi[] apis = {
+	new RESTApi(
+		"/wm/topology/links/json",
+		new Restlet() {
+			@Override
+			public void handle(Request request, Response response) {
+				// create an object mapper.
+				ObjectMapper om = new ObjectMapper();
+				// retrieve all link information as JSON.
+				List<RESTLink> list = new LinkedList<RESTLink>();
+				for ( Link l : links.keySet() ){
+					list.add( new RESTLink (l) );
+				}
+
+				try {
+					String r = om.writeValueAsString(list);
+					response.setEntity(r, MediaType.APPLICATION_JSON);
+				} catch (Exception e) {
+					e.printStackTrace();
+					return;
+				}
+			}
+		}
+	),
+	new RESTApi(
+		"/wm/topology/linkinfos/json",
+		new Restlet() {
+			@Override
+			public void handle(Request request, Response response) {
+				// TBD:
+			}
+		}
+	)
+};
+
+@Override
+public RESTApi[] getAllRestApi() {
+	return this.apis;
+}
+// ...
+#+END_EXAMPLE
+
+Maybe the *getAllRestApi* is the only method that you need to override to implement a OFModel subclass. By that, you can export your key information to outer world by REST HTTP protocol. 
+
+We cover the REST API implementation method in depth in [other wiki page](https://github.com/bjlee72/IRIS/wiki/REST-API-Programming-Guide).
+
