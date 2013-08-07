@@ -1,6 +1,14 @@
-IRIS wiki
+This is IRIS main documentation page. Further documentations are added per-request basis. API javadoc will be included within the source distribution. But soon we will find a way to link it with this main documentation page. 
+
+## User Guide 
 
 1. [Installation](https://github.com/bjlee72/IRIS/wiki/Installation)
 2. [Controller Programming Guide](https://github.com/bjlee72/IRIS/wiki/Controller-Programming-Guide)
 3. [Module Programming Guide](https://github.com/bjlee72/IRIS/wiki/Module-Programming-Guide)
 4. [REST API Programming Guide](https://github.com/bjlee72/IRIS/wiki/REST-API-Programming-Guide)
+
+## In-depth explanation of IRIS key modules
+
+TBD.
+
+
