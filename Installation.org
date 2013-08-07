@@ -40,4 +40,9 @@ java -jar Torpedo.jar
 
 Then you can see some diagnostic (debugging) messages coming up on your terminal screen. If something goes wrong, that's probably because your classpath and JAVA_HOME is wrongfully set. 
 
+By typing above command, you have run the SimpleOFController located in 'controllers' directory. That's because of the following line in 'torpedo.properties'.
+
+#+BEGIN_EXAMPLE
+etri.sdn.controller.app.simple.SimpleOFController.run = true
+#+END_EXAMPLE
 
