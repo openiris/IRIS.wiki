@@ -2,7 +2,9 @@ After running the IRIS controller, you can access the UI by entering following U
 
 http://localhost:8080/
 
-Then you can see the following screen. :-) 
+Then you can see the following screen coming up on your browser. :-) 
+
+We recommend to use Chrome. Internet Explorer is not supported (we actually gave up). 
 
 [[http://bjlee72.github.io/IRIS/images/iris.PNG]]
 
