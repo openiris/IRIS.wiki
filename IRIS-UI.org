@@ -8,4 +8,9 @@ We recommend to use *Chrome*. Internet Explorer is not supported (we actually ga
 
 [[http://bjlee72.github.io/IRIS/images/iris.PNG]]
 
+As you can see, the IRIS UI consists of 4 sections: Home, Switches, Devices, and Topology. Basically all the information is the same, but it is rendered a little bit differently. Especially in the Topology Section, we updated the SVG rendering mechanism to provide more easy-to-view topology, which incorporates zooming and panning capability. The functionality is supported by 'Touchpad' rectangle located at the bottom-right corner of the topology screen. 
+
+[[http://bjlee72.github.io/IRIS/images/iris003.PNG]]
+
+Further, you can freely modify the location of each switch or device by dragging. Clicked entities are highlighted so that you can easily identify which are which. :-)
 
