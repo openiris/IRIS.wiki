@@ -2,3 +2,8 @@ After running the IRIS controller, you can access the UI by entering following U
 
 http://localhost:8080/
 
+Then you can see the following screen. :-) 
+
+[[http://bjlee72.github.io/IRIS/images/iris.PNG]]
+
+
