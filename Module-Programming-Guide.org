@@ -1,8 +1,8 @@
-This document explains how to program a user-defined module. To make things easier, we explain about the module programming using *OFMLearningMac* as an example. 
+This document explains how to program a user-defined module. To make things easier, we explain the module programming using *OFMLearningMac* as an example. 
 
 ** OFMLearningMac Module
 
-Maybe the easiest way to learn about module programming is to see the implementation of OFMLearningMac module, which is the most simple IRIS module. As the code of this module has come from the Floodlight, many of its detail is the same. But you should remember following:
+Maybe the easiest way to learn about module programming is to see the implementation of *OFMLearningMac* module, which is the most simple IRIS module. As the code of this module has come from the Floodlight, many of its detail is the same. But you should remember following:
 
 1. IRIS module should be defined as a subclass of *OFModule*
 2. you should override following methods:
@@ -15,10 +15,10 @@ Maybe the easiest way to learn about module programming is to see the implementa
 
 *** initialize method
 
-In initialize method, you normally does following things:
+In initialize method, you normally do the following things:
 
-1. call *registerFilter* method that makes your module to receive a specific types of messages.
-2. call *registerModule* method that let other module to know that your module is implementing a specific service. 
+1. call the *registerFilter* method that makes your module to receive specific types of messages.
+2. call the *registerModule* method that lets other modules to know that your module is implementing a specific service. 
 3. do other module-specific initialization
 
 Following is a code from *OFMLearningMac.initialize()*.
@@ -38,7 +38,7 @@ protected void initialize() {
 }
 #+END_EXAMPLE
 
-Above call to *registerFilter* makes *OFMLearningMac* module to receive all PACKET_IN messages. The *OFMFilter.filter()* determines whether *m* is a message that this module should receive (true or false). In the above, *OFMFilter.filter()* always returns true. That means this module receives all the PACKET_IN messages.
+This call to the *registerFilter* makes *OFMLearningMac* module to receive all PACKET_IN messages. The *OFMFilter.filter()* determines whether *m* is a message that this module should receive (true or false). In the above code, *OFMFilter.filter()* always returns true. That means this module receives all the PACKET_IN messages.
 
 Following code is from *OFMLinkDiscovery.initialize()*. 
 
@@ -79,7 +79,7 @@ registerFilter(
 ...
 #+END_EXAMPLE
 
-In the OFMLinkDiscovery module, you can see an example usage of *registerModule* method. As OFMLinkDiscovery module implements *ILinkDiscoveryService* interface, it register itself as an implementer module of the interface. Because of this, other modules can find and use a module that implements the *ILinkdiscoveryService* interface. 
+In the OFMLinkDiscovery module, you can see an example usage of the *registerModule* method. As OFMLinkDiscovery module implements *ILinkDiscoveryService* interface, it register itself as an implementer module of the interface. Because of this, other modules can find and use a module that implements the *ILinkdiscoveryService* interface. 
 
 *** handleMessage method
 
@@ -94,31 +94,31 @@ As you can see, *handleMessage* gets 4 arguments: connection with switch, messag
 
 + MessageContext object *context* is created per-message basis. That is, each Openflow message passed to a controller has a designated message context. 
 + *OFMessage* is a superclass of all Openflow messages. 
-+ If you have messages to return to switches, just put it into the *outgoing* list. Then all the messages are sent to switches before the *msg* is passed to other modules. (But if you need the messages to be sent immediately, you should use *conn* object directly.
++ If you have messages to return to switches, just put it into the *outgoing* list. Then all the messages are sent to switches before the *msg* is passed to other modules. (But if you need the messages to be sent immediately, you should use *conn* object directly.)
 
-Basically, this method is not only used to handle PACKET_IN message, but also used to handle every Openflow messages. Thus, you should be careful to differentiate. 
+This method is not only used to handle PACKET_IN message, but also used to handle every Openflow message. Thus, you should be careful to differentiate. 
 
-If you return false in this method, the message *msg* will not pass to other module chained next to this module within the same pipeline. 
+If you return false in this method, the message *msg* will not pass to other modules chained next to this module within the same pipeline. 
 
 *** handleHandshakedEvent method
 
-Basically, this method is called after a connection is made between a controller and a switch. Especially, after a FEATURES_REPLY message is received by a controller, this method is called. In *OFMLearningMac* module, this method does nothing except for returning true.
+This method is called after the connection is made between a controller and a switch. After a *FEATURES_REPLY* message is received by the controller, this method is called. In *OFMLearningMac* module, this method does nothing except for returning true.
 
 *** handleDisconnect method
 
-This method is called after a connection to a switch is released. In *OFMLearningMac* module, this methods does nothing except for returning true.
+This method is called after a connection to a switch is released. In *OFMLearningMac* module, this method does nothing except for returning true.
 
 *** getModels method
 
 **** a few words on OFModel
 
-+ IRIS Model Programmer usually wrap their important data using *OFModel*.
++ IRIS Model Programmer usually wraps important data using *OFModel*.
 + Using *OFModel*'s utility methods, you can save your important data into *MongoDB*.
-+ By overriding *getAllRestApi* method of *OFModel* you can easily create REST APIs to manipulate your data.
++ By overriding *getAllRestApi* of *OFModel* you can easily create REST APIs to manipulate your data.
 
-In most cases, a module have a central data structures that hold important information. IRIS *OFModel* class is for such data. You usually wrap your data structures with a class that inherits *OFModel*. (Of course, this is not mandatory.) 
+In most cases, a module has central data structures that hold important information. IRIS *OFModel* class is for such data. You usually wrap your data structures with a class that inherits *OFModel*. (Of course, this is not mandatory.) 
 
-Besides, You can also export the data using REST API using by overriding *OFModel* abstract method. Because *OFMLearningMac* module does not implement *OFModel* related features, we'd like to give you and example of *OFMLinkDiscovery* module instead.
+Besides, You can also export the data using REST API using by overriding *OFModel* abstract method. Because the *OFMLearningMac* module does not implement *OFModel* related features, we'd like to give you an example of the *OFMLinkDiscovery* module instead.
 
 #+BEGIN_EXAMPLE
 // .. in OFMLinkDiscovery class ..
@@ -134,10 +134,10 @@ public OFModel[] getModels() {
 }
 #+END_EXAMPLE
 
-In *getModels()* method, you return the array of *OFModel* objects. In the above example, *getModels* return an array of Links object (actually, the array size is one). 
+In *getModels()* method, you return the array of *OFModel* objects. In the above example, *getModels* returns an array of Links object (the array size is one). 
 
 *Links* is a subclass of *OFModel*. The *Links* class is defined in *etri.sdn.controller.module.linkdiscovery.Links.java*. 
-In the class, you can find following code. 
+In this class, you can find the following code. 
 
 #+BEGIN_EXAMPLE
 // ...
@@ -183,6 +183,6 @@ public RESTApi[] getAllRestApi() {
 // ...
 #+END_EXAMPLE
 
-Maybe the *getAllRestApi* is the only method that you need to override to implement a OFModel subclass. By that, you can export your key information to outer world by REST HTTP protocol. 
+Maybe *getAllRestApi* is the only method that you need to override to implement an *OFModel* subclass. By that, you can export your key information to outer world by REST HTTP protocol. 
 
-We cover the REST API implementation method in depth in [[https://github.com/bjlee72/IRIS/wiki/REST-API-Programming-Guide][other wiki page]]
+We cover the REST API implementation method in depth in [[https://github.com/bjlee72/IRIS/wiki/REST-API-Programming-Guide][the other wiki page]]
