@@ -1,10 +1,10 @@
-This document explains how to make a set of REST APIs that export your module functionality to its users.
+This document explains how to make a set of REST APIs that exports your module functionality to its users.
 
-As explained in the [[https://github.com/bjlee72/IRIS/wiki/Module-Programming-Guide][Module Programming Guide]], the key component that you should understand our REST programming module is *OFModel*. 
+As explained in the [[https://github.com/bjlee72/IRIS/wiki/Module-Programming-Guide][Module Programming Guide]], the key component that you should understand in our REST programming model is *OFModel*. 
 
-+ IRIS Model Programmer usually wrap their important data using *OFModel*.
++ IRIS Model Programmers usually wraps their important data using *OFModel*.
 + Using *OFModel*'s utility methods, you can save your important data into *MongoDB*.
-+ By overriding *getAllRestApi* method of *OFModel* you can easily create REST APIs to manipulate your data.
++ By overriding the *getAllRestApi* method of *OFModel*, you can easily create REST APIs to manipulate your data.
 
 *** The most basic implementation method
 
@@ -55,9 +55,9 @@ public RESTApi[] getAllRestApi() {
 }
 #+END_EXAMPLE
 
-When you create a *RESTApi* object, you should pass two arguments. First one is a URI that the RESTApi object will be found  to, and the second one is a reference to Restlet object. 
+When you create a *RESTApi* object, you should pass two arguments. First is a URI that the RESTApi object will be bound to, and the second is a reference to the *Restlet* object. 
 
-Further, within the module, you should return the all references to all model object, just like following (which is part of *OFMStateManager* implementation). 
+Further, within the module, you should return the all references to all model objects, just like the following (which is part of *OFMStateManager* implementation). 
 
 #+BEGIN_EXAMPLE
 public class OFMStateManager extends OFModule {
@@ -81,7 +81,7 @@ public class OFMStateManager extends OFModule {
 
 *** An implementation method that does not use JsonGenerator
 
-If you don't want to use JsonGenerator (because it's complexity), you can instead use a Wrapper class. You can find an example for this method within *OFMLinkDiscovery* module (Links class). 
+If you don't want to use JsonGenerator (because it's complexity), you can instead use a Wrapper class. You can find an example for this method within the *OFMLinkDiscovery* module (Links class). 
 
 #+BEGIN_EXAMPLE
 /** 
@@ -155,11 +155,11 @@ private RESTApi[] apis = {
 };
 #+END_EXAMPLE
 
-The annotation *@JsonProperty* is to change the name of the key when you export the content within public member variable to JSON. 
+The annotation *@JsonProperty* is to change the name of the key when you export the content within the public member variable to JSON. 
 
 *** Custom Serializer-based method
 
-If you don't like to create serialization-only classes, you can instead use Custom Serializers.
+If you don't want to create serialization-only classes, you can instead use Custom Serializers.
 
 #+BEGIN_EXAMPLE
 final class OFFeaturesReplySerializer extends JsonSerializer<OFFeaturesReply> {
@@ -214,13 +214,13 @@ final class OFFeaturesReplyModule extends SimpleModule {
 }
 #+END_EXAMPLE
 
-Above is the code of Custom Serializers for *OFFeatuersReply* class and *OFPhysicalPort* class. *OFFeaturesReplyModule* is a custom serializer module that aggregates both class. To use it, we create the object just like following.
+The above is the code of Custom Serializers for *OFFeatuersReply* class and *OFPhysicalPort* class. *OFFeaturesReplyModule* is a custom serializer module that aggregates both class. To use it, we create the object just like the following.
 
 #+BEGIN_EXAMPLE
 private OFFeaturesReplyModule features_reply_module = new OFFeaturesReplyModule();
 #+END_EXAMPLE
 
-After that, you use the object when you create *RESTApi* objects. Just do not forget to call *registerModule* to *om* which is an object of type *ObjectMapper*. 
+After that, you use the object when you create *RESTApi* objects. Just make sure you do not forget to call *registerModule* to *om* which is an object of type *ObjectMapper*. 
 
 #+BEGIN_EXAMPLE
 ...
