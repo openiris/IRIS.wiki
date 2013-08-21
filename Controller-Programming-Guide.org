@@ -121,15 +121,15 @@ public class SimpleOFController extends OFController {
 }
 #+END_EXAMPLE
 
-Basically a controller provides entry-points that Openflow messages go into. On accepting an Openflow message, the controller decide how to process the message. As you can easily verify from above code, Openflow PACKET_IN message goes into a special struct, named 'pipeline' of IRIS modules. 
+A controller provides entry-points that Openflow messages go into. On accepting an Openflow message, the controller decides how to process the message. As you can easily verify from the above code, Openflow PACKET_IN message goes into a special struct, named 'pipeline' of IRIS modules. 
 
-A pipeline is a sequence of IRIS modules. For example, a PACKET_IN message is first passed to handlePacketIn method, and next goes into LearningMac module (which is the first module of the pipeline) which handles all the basic details required to forward L2/L3 packets to their destinations. If the packet is also a LLDP packet, it is also handled by the LinkDiscovery module. Discovered link informations are passed to TopologyManager, which builds a topological in-memory database of links and switches. DeviceManager manages switches and devices, and their attachment points (switch ports). Besides, Openflow packets which do not require the pipeline processing are mostly handled by handleGeneric method. 
+A pipeline is a sequence of IRIS modules. For example, a *PACKET_IN8 message is first passed to the *handlePacketIn* method, and next goes into *OFMLearnigMac* module (which is the first module of the pipeline) which handles all the basic details required to forward L2/L3 packets to their destinations. If the packet is also a *LLDP* packet, it is also handled by the *OFMLinkDiscovery* module. Discovered link informations are passed to *OFMTopologyManager*, which builds a topological in-memory database of links and switches. *OFMDeviceManager* manages switches and devices, and their attachment points (switch ports). Besides, Openflow packets that do not require the pipeline processing are mostly handled by *handleGeneric* method. 
 
-As depicted, you can easily create a controller implementation suits to your needs by using existing modules. Each module is a set of specific functions targeted to manage a specific part of the network dynamics. Each module is a subclass of OFModule, and its implementation is much more complicated than that of controller. We will explain further about that in other wiki page. 
+As depicted, you can easily create a controller implementation that suits your needs by using the existing modules. Each module is a set of specific functions targeted to manage a specific part of the network dynamics. Each module is a subclass of *OFModule*, and its implementation is much more complicated than that of the controller. We will explain further about that in the other wiki page. 
 
 ** Controller installation
 
-After implementing the controller, you should export the source as Jar file under 'controllers' directory. When you export the file, you should be careful to make its filename include package hierarchy. For example, SimpleOFController is in the package 'etri.sdn.controller.app.simple'. That's why the filename is set to 'etri.sdn.controller.app.simple.SimpleOFController.jar'. The filename is used by IRIS to load the controller implementation dynamically. 
+After implementing the controller, you should export the source as Jar file under the 'controllers' directory. When you export the file, you should be careful to make its filename include package hierarchy. For example, *SimpleOFController* is in the package 'etri.sdn.controller.app.simple'. That's why the filename is set to 'etri.sdn.controller.app.simple.SimpleOFController.jar'. The filename is used by IRIS to load the controller implementation dynamically. 
 
 After exporting the jar, you should modify torpedo.properties. 
 
@@ -137,5 +137,5 @@ After exporting the jar, you should modify torpedo.properties.
 etri.sdn.controller.app.simple.SimpleOFController.run = true
 #+END_EXAMPLE
 
-Above line is very important to execute your controller correctly. (You should not forget to turn off all the other controller's 'run' flag to false.) 
+The above line is very important in executing your controller correctly. (You should not forget to turn off all the other controller's 'run' flag to false.) 
 
