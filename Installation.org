@@ -1,4 +1,4 @@
-In this document, we explain how to install IRIS on top of your server, desktop, notebook, whatever. 
+This document explains how to install IRIS on top of your server, desktop, notebook, etc. 
 
 ** Prerequisite
 
@@ -6,7 +6,7 @@ You should install MongoDB somewhere in the network that you can access.
 
 ** download 
 
-you can download the complete source tree by 'download ZIP' or 'clone in desktop'. Whatever method you choose, it's OK. After unpacking the downloaded package, you will always find a Torpedo.jar under the root folder. Just check there is a 'controller' folder, 'lib' folder, 'web' folder under the same directory. You should also check there are two default bundle controller implementations under 'controller's directory with following names. 
+You can download the complete source tree by 'download ZIP' or 'clone in desktop'. Whatever method you choose, it's OK. After unpacking the downloaded package, you will always find a Torpedo.jar under the root folder. Just check there is a 'controller' folder, 'lib' folder, and 'web' folder under the same directory. You should also check that there are two default bundle controller implementations under the 'controller's directory with following names. 
 
 + etri.sdn.controller.app.basic.BasicOFController.jar
 + etri.sdn.controller.app.simple.SimpleOFController.jar
@@ -26,21 +26,21 @@ etri.sdn.controller.app.basic.BasicOFController.role = MASTER
 etri.sdn.controller.app.basic.BasicOFController.run = false
 #+END_EXAMPLE
 
-With above basic configuration, you probably have no problem in executing IRIS in most circumstances. But you should beware to enter correct MongoDB IP Address and port number in this configuration. After that, now you are free to go. Of course some part of this configuration you probably don't understand, but that's OK. You will later find the document which explains all the details of this file. 
+With the above basic configuration, you probably have no problem in executing IRIS in most circumstances. But you should beware to enter the correct MongoDB IP Address and port number in this configuration. After that, you are free to go. Of course some part of this configuration you probably don't understand, but that's OK. You will later find the document which explains all the details of this file. 
 
 ** Kick IRIS to start 
 
-There are two different types of methods to execute IRIS. One thing is to run IRIS within Eclipse, which is a good method when you are a developer who searchers for a way to use IRIS in your environment. For that, you should import the whole source tree as a part of your workspace by Import --> General --> Existing Projects into Workspace. 
+There are two different methods to execute IRIS. One is to run IRIS within Eclipse, which is a good method when you are a developer who searchers for a way to use IRIS in your environment. For that, you should import the whole source tree as a part of your workspace by Import --> General --> Existing Projects into Workspace. 
 
-However, in most cases, you can run IRIS by typing a following command:
+However, in most cases, you can run IRIS by typing the following command:
 
 #+BEGIN_EXAMPLE
 java -jar Torpedo.jar
 #+END_EXAMPLE
 
-Then you can see some diagnostic (debugging) messages coming up on your terminal screen. If something goes wrong, that's probably because your classpath and JAVA_HOME is wrongfully set. 
+Then you can see some diagnostic (debugging) messages coming up on your terminal screen. If something goes wrong, that's probably because your *classpath* and *JAVA_HOME* is wrongfully set. 
 
-By typing above command, you have run the SimpleOFController located in 'controllers' directory. That's because of the following line in 'torpedo.properties'.
+By typing the above command, you have run the *SimpleOFController* located in 'controllers' directory. That's because of the following line in 'torpedo.properties'.
 
 #+BEGIN_EXAMPLE
 etri.sdn.controller.app.simple.SimpleOFController.run = true
