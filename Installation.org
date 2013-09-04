@@ -3,6 +3,7 @@ This document explains how to install IRIS on top of your server, desktop, noteb
 ** Prerequisite
 
 You should install MongoDB somewhere in the network that you can access. 
+We do not cover the detail of the MongoDB installation. 
 
 ** download 
 
