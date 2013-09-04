@@ -6,7 +6,13 @@ You should install MongoDB somewhere in the network that you can access.
 
 ** download 
 
-You can download the complete source tree by 'download ZIP' or 'clone in desktop'. Whatever method you choose, it's OK. After unpacking the downloaded package, you will always find a Torpedo.jar under the root folder. Just check there is a 'controller' folder, 'lib' folder, and 'web' folder under the same directory. You should also check that there are two default bundle controller implementations under the 'controller's directory with following names. 
+You can download the complete source tree by 'download ZIP' or 'clone in desktop'. Whatever method you choose, it's OK. After unpacking the downloaded package, you will find two different projects: Torpedo, 
+and Torpedo-controllers. Torpedo-controllers project is to develop IRIS controller instance which would
+be plugged into Torpedo (the IRIS controller). You will find the usage of Torpedo-controllers project 
+later, so now let's focus on Torpedo directory, and go into that. 
+
+you will always find a Torpedo.jar under the root folder. Just check there is a 'controller' folder, 'lib' folder, and 'web' folder under the same directory. You should also check that there are two default bundle controller implementations under the 'controller's directory with following names. (Actually, these
+two bundle controllers are from the Torpedo-controllers project, which are exported as jar files.) 
 
 + etri.sdn.controller.app.basic.BasicOFController.jar
 + etri.sdn.controller.app.simple.SimpleOFController.jar
