@@ -8,7 +8,7 @@ This is IRIS main documentation page. Further documentations are added per-reque
 4. [REST API Programming Guide](https://github.com/bjlee72/IRIS/wiki/REST-API-Programming-Guide)
 5. [MongoDB Programming Guide](https://github.com/bjlee72/IRIS/wiki/MongoDB-Programming-Guide)
 6. [IRIS UI](https://github.com/bjlee72/IRIS/wiki/IRIS-UI)
-7. [IRIS UI Programming](https://github.com/bjlee72/IRIS/wiki/IRIS-UI-Programming]
+7. [IRIS UI Programming](https://github.com/bjlee72/IRIS/wiki/IRIS-UI-Programming)
 
 ## In-depth explanation of IRIS key modules
 
