@@ -1,0 +1,160 @@
+This is a guide to extend the IRIS UI for your own need. For the extension, you should understand following:
+
++ IRIS home page structure
++ CSS structure
++ JavaScript file structure
+
+In this page, we will cover the above subjects in depth.
+
+** IRIS Home Page Structure
+
+IRIS UI has just one HTML page: index.html. 
+The index.html has following structure.
+
+[[http://bjlee72.github.io/IRIS/images/iris-page-structure.PNG]]
+
+Section is also called 'block', which represents a big category that constitutes a page.
+A section consists of several subsections. One thing to note is that a subsection can be a 
+member of multiple sections. 
+
+Section is defined within a 'div' with 'header' class. 
+
+#+BEGIN_EXAMPLE
+<div class="header">
+	<h1>IRIS: <span class="subtitle">The Recursive SDN Controller</span></h1>
+	<div class="nav">
+		<ul>
+		<li><a class="home">Home</a></li>
+		<li><a class="switches">Switches</a></li>
+		<li><a class="devices">Devices</a></li>
+		<li><a class="topology">Topology</a></li>
+		</ul>
+	</div> <!-- /nav -->
+</div>
+#+END_EXAMPLE
+
+To define a new section, you just add a new 'a' tag to the 'div' tag with 'nav' class. 
+You should not forget to assign the section name to the 'a' tag. 
+For example, to define a new section 'VTN', you should modify the above code as follows:
+
+#+BEGIN_EXAMPLE
+<div class="header">
+	<h1>IRIS: <span class="subtitle">The Recursive SDN Controller</span></h1>
+	<div class="nav">
+		<ul>
+		<li><a class="home">Home</a></li>
+		<li><a class="switches">Switches</a></li>
+		<li><a class="devices">Devices</a></li>
+		<li><a class="topology">Topology</a></li>
+                <li><a class="vtn">VTN</a></li>
+		</ul>
+	</div> <!-- /nav -->
+</div>
+#+END_EXAMPLE
+
+Each subsection is defined within a 'div' with 'content' class. Lets see the following codes. 
+
+#+BEGIN_EXAMPLE
+<div class="content">
+        ...
+	<div class="home switches switches">
+		<h1>Switches(<span id="snum">0</span>)</h1><a><!-- reload button --></a>
+		<div>
+		<table class="horizontal_table mark_4th_row">
+		<colgroup>
+			<col span="3" class="desc">
+			<col span="3" class="stat">
+			<col class="time">
+		</colgroup>
+		<thead>
+		<tr>
+			<th>DPID</th><th>IP Address</th><th>Vendor</th><th>Packets</th><th>Bytes</th>
+                        <th>Flows</th><th>Connected Since</th>
+		</tr>
+		</thead>
+		<tbody template="switches">
+			<!-- switch items go here -->
+		</tbody>
+		</table>
+		</div>
+	</div>
+        ...
+</div> <!-- /content -->
+#+END_EXAMPLE
+
+The above example subsection definition begins with *<div class="home switches switches">*. 
+It shows that the subsection 'switches' belongs to two sections: 'home', and 'switches'. 
+In the subsection definition, there are HTML codes for the basic rendering of the subsection. 
+Basically, the above code shows a table that consists of seven columns. 
+However, you can also easily see that the actual data of the table is not given.
+It needs to be dynamically rendered. 
+The area that the dynamically-loaded data goes is marked by 'template' attribute.
+
+#+BEGIN_EXAMPLE
+<tbody template="switches">
+  <!-- switch items go here -->
+</tbody>
+#+END_EXAMPLE
+
+That's the *<div class="content">* structure. 
+*<div class="content">* is a place that you define your subsections. 
+Then you might ask, 'where the hidden subsections go?' 
+OK. hidden subsections are also subsections, but they are not shown until you click somewhere. 
+So, they are all defined within a hidden div *<div class="content">* which is right below the 
+*<div class="content">*.
+
+Let's see one hidden subsection example.
+
+#+BEGIN_EXAMPLE
+<div id="hiddens" style="display: none;">
+...
+<div class="home switches ports" style="display: none;">
+	<table class="horizontal_table mark_2th_row">
+	<caption><span>Ports:</span><span type="links"></span></caption>
+	<thead>
+	<tr>
+		<th>#</th><th>Link Status</th><th>TX Bytes</th><th>RX Bytes</th><th>TX Pkts</th>
+                <th>RX Pkts</th><th>Dropped</th><th>Errors</th>
+	</tr>
+	</thead>
+	<tbody template="ports">
+	</tbody>
+	</table>
+</div>
+...
+</div> <!-- /hiddens -->
+#+END_EXAMPLE
+
+You can also think this as a basic HTML code that is shown at screen when you click somewhere. 
+But also you can easily see that there is a placeholder for the dynamically-loaded data.
+
+#+BEGIN_EXAMPLE
+<tbody template="ports">
+</tbody>
+#+END_EXAMPLE
+
+OK. That's it. At the later part of the HTML code is rather simple and you can guess what it does 
+very easily. However, there is one last convention that you need to know. 
+As you might already understand, JavaScript is the key technology that glue this HTML codes 
+with the dynamically loaded data. So you MUST link your JavaScript code with this page 
+whenever you add a new subsection. 
+
+#+BEGIN_EXAMPLE
+<script src="js/periscope_controller_statistics.js"></script>
+<script src="js/periscope_switches.js"></script>
+<script src="js/periscope_devices.js"></script>
+<script src="js/periscope_topology.js"></script>
+<script src="js/periscope_flows.js"></script>
+<script src="js/periscope_ports.js"></script>
+<script src="js/periscope_switch_desc.js"></script>
+#+END_EXAMPLE
+
+When you add your JavaScript code, conventionally, you place the subsection name at the end of the 
+file. For example, the javascript code for 'switches' subsection goes 'periscope_switches.js'.
+
+OK. That's just all you need to know about the index.html structure. 
+Before going into the JavaScript code, let's see some of the CSS codes that need to be modified 
+when you add a new section to your page. 
+
+** CSS for your new section
+
