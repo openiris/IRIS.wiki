@@ -8,8 +8,8 @@ In this page, we will cover the above subjects in depth.
 
 ** IRIS Home Page Structure
 
-IRIS UI has just one HTML page: index.html. 
-The index.html has following structure.
+IRIS UI has just one HTML page: *index.html*. 
+The *index.html* has following structure.
 
 [[http://bjlee72.github.io/IRIS/images/iris-page-structure.PNG]]
 
@@ -157,4 +157,37 @@ Before going into the JavaScript code, let's see some of the CSS codes that need
 when you add a new section to your page. 
 
 ** CSS for your new section
+
+All the CSS code for IRIS UI is in *periscope.css* in css directory.
+In the file you can easily find the following code.
+
+#+BEGIN_EXAMPLE
+.home .nav ul li a.home,
+.switches .nav ul li a.switches,
+.devices .nav ul li a.devices,
+.topology .nav ul li a.topology
+{
+	margin-top: 0;
+	background-color: white;
+	opacity: 1;
+}
+#+END_EXAMPLE
+
+To define a new section to the IRIS page, you should modify the group selector. 
+For example, when you add a new section 'vtn', you modify the above group selector as follows:
+
+#+BEGIN_EXAMPLE
+.home .nav ul li a.home,
+.switches .nav ul li a.switches,
+.devices .nav ul li a.devices,
+.topology .nav ul li a.topology,
+.vtn .nav ul li a.vtn
+{
+	margin-top: 0;
+	background-color: white;
+	opacity: 1;
+}
+#+END_EXAMPLE
+
+** JavaScript code to glue your subsections to their dynamic operation logic
 
