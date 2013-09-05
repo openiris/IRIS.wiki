@@ -560,11 +560,11 @@ The collection loads data from controller by doing ajax on */wm/device/all/json*
 When the ajax call succeeds, it add each host information to the collection
 by calling *self.add* method after parsing each item of the list using the *_.each* method 
 (in the 'underscore' library).
-
 After all the item is added, it calls *self.trigger* to notify the user of this model
 to handle the event 'add'. 
 
-The *fetch* is just call *initialize*, so the two method does the same thing. 
+The *fetch* just calls *initialize*, so the two method does the same thing. 
+
 One thing to note is that you can access each model of the collection as follows:
 
 #+BEGIN_EXAMPLE
@@ -575,5 +575,4 @@ _.each(collection.models, function(model) {
 
 You can find the usage example of this model within the 'periscope_devices.js' file
 and the *collectionTo* method defined in the 'periscope.js' file.
-
 
