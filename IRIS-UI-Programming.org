@@ -573,6 +573,7 @@ _.each(collection.models, function(model) {
 });
 #+END_EXAMPLE
 
-You can find the usage example of this model within the 'periscope_devices.js' file
-and the *collectionTo* method defined in the 'periscope.js' file.
+You can find the usage example of this model within the 'periscope_devices.js' file.
+The general usage guideline of the model collection can be found in 
+the *collectionTo* method defined in the 'periscope.js' file.
 
