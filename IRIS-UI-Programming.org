@@ -230,7 +230,7 @@ iris.switches = function() {
         ...
 #+END_EXAMPLE
 
-The first line is to load *model" associated with this presentation logic. Then, what is *model*?
+The first line is to load *model* associated with this presentation logic. Then, what is *model*?
 Model is a back-end data that pulls the actual data from IRIS controller via REST call.
 It modifies the data into the internal representation, and provides the abstracted data 
 to the presentation logic (our JavaScript code). All the models are defined within 'js/models' directory.
@@ -240,8 +240,13 @@ The third line is important. The line defines a function (handler) called when t
 appears on the screen. The name of the function, *switches*, MUST be equal to the name of the subsection.
 
 In the next line, a function is called to cancel all the timers not associated with the section 
-that the subsection 'switch' is placed. Every subsection can use timers to periodically do something. 
-Let's see the code in the same function.
+that the subsection 'switch' is placed. *$('body').attr('class')* is a code to retrieve the class name
+(that is, section name) assigned to the HTML '<body>' tag. When the 'home' section is rendered at screen,
+the value is set to 'home'. When the 'switches' section is rendered at screen, the value is set to 
+'switches'. (Soon this call will be replaced by 'iris.getCurrentBlockName()')
+
+One important thing that you should learn from this code is that every subsection 
+can use timers to periodically do something. Let's see the code in the same function.
 
 #+BEGIN_EXAMPLE
 iris.doTimers(['home', 'switches'], 'switches', 5000, function() {
@@ -250,4 +255,10 @@ iris.doTimers(['home', 'switches'], 'switches', 5000, function() {
 	iris.switchCollection.fetch();
 });
 #+END_EXAMPLE
+
+Let's translate above code into natural language: "This timer belongs to 'home' and 'switches' section.
+And the name of this timer (actually the name of subsection) is 'switches'. Every 5000 milliseconds,
+This timer execute a function that calls 'iris.switchCollection.fetch()'. As this timer belongs to 
+'home' and 'switches' section, this timer would not be cancelled when the 'home' and 'switches' section
+is drawn at screen. 
 
