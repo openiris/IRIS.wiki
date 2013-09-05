@@ -355,7 +355,7 @@ For each of them ($(x)), the next line of code associates an handler which will 
 using the switch id as an argument when the link is clicked.
 
 OK. I think now you can see the whole picture. Let's move on to the actual handler,
-*showSwitchDescInformation*. 
+*showSwitchDescInformation* which is also defined within *iris.switches* function.
 
 #+BEGIN_EXAMPLE
 var showSwitchDescInformation = function(id) {
@@ -451,6 +451,56 @@ $('tr.chosen a[type="desc"]').click( function(event) {
 The above code is the event handler which is assigned to the link whose 'type' attribute is set to 'desc'.
 The link is the same link that was originally used to kick *showSwitchDescInformation* to be started. 
 
-The above code removes the switch information from the page, remove 'chosen' class from tags, 
+The above code, when it is executed, removes the switch information from the page, 
+remove 'chosen' class from tags, 
 and finally restore the click handler what was assigned to the link whose type was 'desc'. 
+
+And here comes the last part.
+
+#+BEGIN_EXAMPLE
+iris.switch_desc(id, source);
+#+END_EXAMPLE
+
+Then, what the *iris.switch_desc* does? Let's look into the *periscope_switch_desc.js* file. 
+
+#+BEGIN_EXAMPLE
+iris.switch_desc = function(id, target) {
+	if ( ! id ){
+		// if id is undefined, just return
+		return;
+	}
+	
+	var aSwitch = iris.switchCollection.get(id);
+	
+	var obj = _.template(iris.tpl['switch_desc'], aSwitch.toJSON());
+	
+	target.find('tbody').append($(obj));
+};
+#+END_EXAMPLE
+
+It first finds a switch using switch id as a key.
+Then, using the underscore library, pack the switch information to the template.
+The returned result is a complete HTML code.
+Finally, it appends the HTML code under the <tbody> tag within 'target' element. 
+
+As the explanation for *showSwitchDescInformation* is done, let's go back to the 
+*iris.switches* function. It's last line is:
+
+#+BEGIN_EXAMPLE
+iris.switchCollection.fetch();
+#+END_EXAMPLE
+
+So, when the 'switches' subsection is drawn to screen, the *switchCollection* is synchronized 
+with the information within IRIS controller. 
+
+OK. That's it. Now I think you understand the following:
+
++ Every subsection has a javascript function with the same name (for example, iris.<subsection name>)
+  regardless it's hidden or not
++ The Role of the javascript function iris.<subsection name> is to pack required information 
+  into the subsection, regardless it's hidden or not
++ When a subsection requires interactions with hidden subsections, you need to write 
+  a rather complicated set of code. (this problem will be fixed in the next revision.) 
+
+Any questions are welcomed.
 
