@@ -554,7 +554,7 @@ window.HostCollection = Backbone.Collection.extend({
 #+END_EXAMPLE
 
 This defines two models: *Host* and *HostCollection*. 
-The *HostCollection* is a collection of *Host*s. 
+The *HostCollection* is a collection of Hosts.
 
 The collection loads data from controller by doing ajax on */wm/device/all/json*.
 When the ajax call succeeds, it add each host information to the collection
