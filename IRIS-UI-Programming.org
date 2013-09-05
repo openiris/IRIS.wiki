@@ -308,18 +308,6 @@ whose content would be rendered using 'switches' template and the dynamically lo
 
 The next line *iris.collectionTo(iris.switchCollection, target);* packs the model data 
 into the target HTML element using the template. 
-
-OK. That's the basic procedures that most JavaScript code for subsection does. 
-However, this 'switches' subsection example is much more complicated than that 
-because there are three different kinds of hidden subsections are associated. 
-In the above, you can see the following code.
-
-#+BEGIN_EXAMPLE
-target.find('td a[type="desc"]').each( function(index, x) {
-  $(x).click( function(event) {showSwitchDescInformation($(x).attr('ref'));} );
-});
-#+END_EXAMPLE
-
 To understand what it does, you should understand the 'switches' template. Let's see.
 
 #+BEGIN_EXAMPLE
@@ -341,8 +329,17 @@ One thing you should note is the *type* attribute of <a> tag.
 You can see there are an <a> tag whose type attribute value is *desc*. 
 in the tag, you can also find the *ref* attribute whose value is switch id.
 The last line of the above HTML is the place where the 'hidden' subsection will be placed.
+I will talk about it soon. 
 
-OK. Let's go back to the previous JavaScript code.
+The collectionTo method auto-loads the template whose name is the same with target.attr('template').
+After that, for each of the Switch model in the switchCollection, 
+replace all <%= ... => with the fields in the Switch model, and 
+append to target as a child element.
+
+OK. That's the basic procedures that most JavaScript code for subsection does. 
+However, this 'switches' subsection example is much more complicated than that 
+because there are three different kinds of hidden subsections are associated. 
+In the above, you can see the following code.
 
 #+BEGIN_EXAMPLE
 target.find('td a[type="desc"]').each( function(index, x) {
@@ -350,9 +347,9 @@ target.find('td a[type="desc"]').each( function(index, x) {
 });
 #+END_EXAMPLE
 
-The first line finds <a> tags whose 'type' attribute value is 'desc'. 
-For each of them ($(x)), the next line of code associates an handler which will be executed
-using the switch id as an argument when the link is clicked.
+This code finds every link <a type="desc"> within <td>, and add a click event handler 
+to call *showSwitchDescInformation* with switch id as an argument to bring up the 'hidden'
+switch description subsection on the screen. 
 
 OK. I think now you can see the whole picture. Let's move on to the actual handler,
 *showSwitchDescInformation* which is also defined within *iris.switches* function.
@@ -576,4 +573,3 @@ _.each(collection.models, function(model) {
 You can find the usage example of this model within the 'periscope_devices.js' file.
 The general usage guideline of the model collection can be found in 
 the *collectionTo* method defined in the 'periscope.js' file.
-
