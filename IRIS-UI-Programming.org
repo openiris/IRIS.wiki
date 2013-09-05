@@ -52,7 +52,7 @@ For example, to define a new section 'VTN', you should modify the above code as 
 </div>
 #+END_EXAMPLE
 
-Each subsection is defined within a 'div' with 'content' class. Lets see the following codes. 
+Each subsection is defined within a 'div' with 'content' class. Let's see the following codes. 
 
 #+BEGIN_EXAMPLE
 <div class="content">
@@ -214,12 +214,12 @@ And you need to place your template file in 'tpl' directory.
 OK. As the basic prerequisite is covered, I'd like to move on to the next and the very important subject.
 
 For the easy explanation, I will show you two examples for 'switches' subsection, 
-and 'ports' hidden subsection. 
-First, lets see the 'switches' subsection example first. 
+and 'desc' hidden subsection. 
+First, let's see the 'switches' subsection example first. 
 Maybe, this example is the most complicated one, so you might suffer from some difficulties in 
 following my explanation which is very bored, but please be patient. :-)
 
-In most cases, the JavaScript file follows the same pattern. Lets see the first part of the 
+In most cases, the JavaScript file follows the same pattern. Let's see the first part of the 
 *periscope_switches.js* file. 
 
 #+BEGIN_EXAMPLE
@@ -262,3 +262,75 @@ This timer execute a function that calls 'iris.switchCollection.fetch()'. As thi
 'home' and 'switches' section, this timer would not be cancelled when the 'home' and 'switches' section
 is drawn at screen. 
 
+Anyway, the very important thing to know is that this code periodically update 'switchCollection' model 
+in every 5 seconds by calling 'switchCollection.fetch()'. 
+Then, where is the code which do the rendering after the model update is done? 
+
+Let's see the code at the very below of the above. 
+
+#+BEGIN_EXAMPLE
+iris.switchCollection.on('add remove change', function() {
+  if ( !updating ) {
+    updating = true;
+    $('#snum').html( iris.switchCollection.length );
+    var target = $('tbody[template="switches"]');
+    iris.collectionTo(iris.switchCollection, target);
+			
+    target.find('td a[type="id"]').each( function (index, x) {
+      $(x).click( function(event) {showSwitchPortInformation($(x).text());} );
+    });
+
+    target.find('td a[type="flows"]').each( function(index, x) {
+      $(x).click( function(event) {showSwitchFlowInformation($(x).attr('ref'));} );
+    });
+			
+    target.find('td a[type="desc"]').each( function(index, x) {
+      $(x).click( function(event) {showSwitchDescInformation($(x).attr('ref'));} );
+    });
+    updating = false;
+  }
+});
+#+END_EXAMPLE
+
+Let's forget about the 'updating' flag for the moment. 
+
+The first line *iris.switchCollection.on('add remove change', function() {* says 
+"if 'add', 'remove', or 'change' event happens on the 'switchCollection' model, 
+call this function". 
+
+The code *$('#snum').html( iris.switchCollection.length );* updates the index.html 
+to show the number of the switches. (You might remember that there was a tag identifier 'snum' 
+in the subsection HTML code of 'switches'.) Thus, above routine only be executed 
+when the model data has actually been modified.
+
+The code *var target = $('tbody[template="switches"]');* finds the target HTML element 
+whose content would be rendered using 'switches' template and the dynamically loaded model. 
+
+The next line *iris.collectionTo(iris.switchCollection, target);* packs the model data 
+into the target HTML element using the template. 
+
+OK. That's the basic procedures that most JavaScript code for subsection does. 
+However, this 'switches' subsection example is much more complicated than that 
+because there are three different kinds of hidden subsections are associated. 
+In the above, you can see the following code.
+
+#+BEGIN_EXAMPLE
+target.find('td a[type="desc"]').each( function(index, x) {
+  $(x).click( function(event) {showSwitchDescInformation($(x).attr('ref'));} );
+});
+#+END_EXAMPLE
+
+To understand what it does, you should understand the 'switches' template. Let's see.
+
+#+BEGIN_EXAMPLE
+<tr>
+<td><a type="id"><%= id %></a></td>
+<td><%= inetAddress %></td>
+<td><a type="desc" ref="<%= id %>"><%= manufacturerDescription %></a></td>
+<td><%= packetCount %></td>
+<td><%= byteCount %></td>
+<td><a type="flows" ref="<%= id %>"><%= flowCount %></a></td>
+<td><%= connectedSince %></td>
+</tr>
+<tr ref="switch_<%= id %>"><td colspan="7"></td></tr>
+#+END_EXAMPLE
