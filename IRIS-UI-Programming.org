@@ -396,3 +396,61 @@ var showSwitchDescInformation = function(id) {
   iris.switch_desc(id, source);
 };
 #+END_EXAMPLE
+
+Quite long. So, let's break down the code to show what each line does, 
+skipping the rather unimportant details. 
+
+#+BEGIN_EXAMPLE
+var target = $('tr[ref$="' + id + '"] td');
+if ( target.find('div').length > 0 ) {
+  return;
+}
+#+END_EXAMPLE
+
+This finds a tag to place the switch description information (now you know what it is). 
+If there's something inside, we just return to leave it as it is. 
+
+#+BEGIN_EXAMPLE
+var source = $('#hiddens div.switch_desc').clone();
+source.find('tbody').attr('ref', 'switch_desc_' + id);
+#+END_EXAMPLE
+
+Now we clone the source of the hidden subsection, 
+and assign a new attribute 'ref' to the <tbody> inside. 
+The value of 'ref' attribute is the concatenation of 'switch_desc_' string and the switch id. 
+This attribute is used later to find the tag to place switch information inside. 
+
+#+BEGIN_EXAMPLE
+target.addClass('chosen');
+$('tr[ref$="' + id + '"]').prev().addClass('chosen');
+
+source.appendTo(target).css('display', 'block');
+#+END_EXAMPLE
+
+Now we assign 'chosen' class to the target <td> and the previous sibling of target's enclosing <tr> tag. 
+This 'chosen' class is to show a red box around it (in the CSS file, there is a code for that),
+and to assign an event handler that hide the 'chosen' area when it is clicked. 
+
+And finally, the cloned HTML code is appended to the target HTML element as a child.
+To show the cloned HTML on screen, its CSS attribute 'display' is set to 'block'. 
+
+#+BEGIN_EXAMPLE
+$('tr.chosen a[type="desc"]').click( function(event) {
+    var link = $(event.target);
+    var p = link.parents('tr');
+			
+    p.removeClass('chosen');
+    p.next().find('td.chosen').empty().removeClass('chosen');
+			
+    link.click( function(e) {showSwitchDescInformation($(e.target).attr('ref'));} );
+			
+    --stopTimer;
+});
+#+END_EXAMPLE
+
+The above code is the event handler which is assigned to the link whose 'type' attribute is set to 'desc'.
+The link is the same link that was originally used to kick *showSwitchDescInformation* to be started. 
+
+The above code removes the switch information from the page, remove 'chosen' class from tags, 
+and finally restore the click handler what was assigned to the link whose type was 'desc'. 
+
