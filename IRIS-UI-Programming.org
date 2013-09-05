@@ -340,6 +340,8 @@ after all the <%= ... %> parts are replaced by their actual value.
 One thing you should note is the *type* attribute of <a> tag. 
 You can see there are an <a> tag whose type attribute value is *desc*. 
 in the tag, you can also find the *ref* attribute whose value is switch id.
+The last line of the above HTML is the place where the 'hidden' subsection will be placed.
+
 OK. Let's go back to the previous JavaScript code.
 
 #+BEGIN_EXAMPLE
@@ -348,3 +350,49 @@ target.find('td a[type="desc"]').each( function(index, x) {
 });
 #+END_EXAMPLE
 
+The first line finds <a> tags whose 'type' attribute value is 'desc'. 
+For each of them ($(x)), the next line of code associates an handler which will be executed
+using the switch id as an argument when the link is clicked.
+
+OK. I think now you can see the whole picture. Let's move on to the actual handler,
+*showSwitchDescInformation*. 
+
+#+BEGIN_EXAMPLE
+var showSwitchDescInformation = function(id) {
+		
+  if ( updating ) {
+    return;
+  }
+		
+  // find a space to insert the switch desc information.
+  var target = $('tr[ref$="' + id + '"] td');
+  if ( target.find('div').length > 0 ) {
+    return;
+  }
+		
+  ++stopTimer;
+		
+  var source = $('#hiddens div.switch_desc').clone();
+  source.find('tbody')
+  .attr('ref', 'switch_desc_' + id);
+	
+  target.addClass('chosen');
+  $('tr[ref$="' + id + '"]').prev().addClass('chosen');
+		
+  source.appendTo(target).css('display', 'block');
+		
+  $('tr.chosen a[type="desc"]').click( function(event) {
+    var link = $(event.target);
+    var p = link.parents('tr');
+			
+    p.removeClass('chosen');
+    p.next().find('td.chosen').empty().removeClass('chosen');
+			
+    link.click( function(e) {showSwitchDescInformation($(e.target).attr('ref'));} );
+			
+    --stopTimer;
+  });
+		
+  iris.switch_desc(id, source);
+};
+#+END_EXAMPLE
