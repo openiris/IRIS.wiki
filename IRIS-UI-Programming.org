@@ -503,5 +503,73 @@ OK. That's it. Now I think you understand the following:
 + When a subsection requires interactions with hidden subsections, you need to write 
   a rather complicated set of code. (this problem will be fixed in the next revision.) 
 
-Any questions are welcomed.
+** Models
+
+As already mentioned, all the models are defined within 'js/models' directory.
+The role of each model is to synchronize their data with the controller's data. 
+Let's see the 'statusmodel.js' as an example. 
+
+#+BEGIN_EXAMPLE
+window.Status = Backbone.Model.extend({    
+    defaults: {
+        host: 'localhost',
+        ofport: 6633,
+        uptime: 'unknown',
+        free: 0,
+        total: 0,
+        healthy: 'unknown',
+        modules: [],
+        moduleText: ''
+    },
+    
+    initialize:function () {
+        var self = this;
+        console.log("fetching controller status");
+        $.ajax({
+            url:hackBase + "/wm/core/health/json",
+            dataType:"json",
+            success:function (data) {
+                console.log("fetched controller status: health");
+                self.set(data);
+                // console.log(self.toJSON());
+            },
+            error:function() {
+            	self.set(self.defaults);
+            }
+        });
+        $.ajax({
+            url:hackBase + "/wm/core/memory/json",
+            dataType:"json",
+            success:function (data) {
+                console.log("fetched controller status: memory");
+                self.set(data);
+                // console.log(self.toJSON());
+            },
+            error:function() {
+            	self.set(self.defaults);
+            }
+        });
+        $.ajax({
+            url:hackBase + "/wm/core/module/loaded/json",
+            dataType:"json",
+            success:function (data) {
+                console.log("fetched controller status: modules loaded");
+                // console.log(data);
+                self.set({modules:_.keys(data)});
+                self.set({moduleText:_.reduce(_.keys(data), function(s, m)
+                    {return s+m.replace("net.floodlightcontroller", "n.f")+", "}, '')});
+            },
+            error:function() {
+            	self.set({modules:[], moduleText:''});
+            }
+        });
+    }
+});
+#+END_EXAMPLE
+
+The first line defines a 'Status' model by calling 'Backbone' library's Model.extend method. 
+The 'default' represents the default status of the model (which is the status of the controller). 
+The most important part of the code is *initialize* method which calls ajax method 
+to load data from controller.
+If the ajax call succeeds, the loaded data replaces the 'default' values of the model. 
 
