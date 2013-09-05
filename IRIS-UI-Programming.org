@@ -296,12 +296,12 @@ Let's forget about the 'updating' flag for the moment.
 
 The first line *iris.switchCollection.on('add remove change', function() {* says 
 "if 'add', 'remove', or 'change' event happens on the 'switchCollection' model, 
-call this function". 
+call this function". Thus, above routine only be executed 
+when the model data has actually been modified.
 
 The code *$('#snum').html( iris.switchCollection.length );* updates the index.html 
 to show the number of the switches. (You might remember that there was a tag identifier 'snum' 
-in the subsection HTML code of 'switches'.) Thus, above routine only be executed 
-when the model data has actually been modified.
+in the subsection HTML code of 'switches'.) 
 
 The code *var target = $('tbody[template="switches"]');* finds the target HTML element 
 whose content would be rendered using 'switches' template and the dynamically loaded model. 
@@ -334,3 +334,17 @@ To understand what it does, you should understand the 'switches' template. Let's
 </tr>
 <tr ref="switch_<%= id %>"><td colspan="7"></td></tr>
 #+END_EXAMPLE
+
+Pretty simple, huh? You can think this HTML goes into the '$target' HTML tag
+after all the <%= ... %> parts are replaced by their actual value. 
+One thing you should note is the *type* attribute of <a> tag. 
+You can see there are an <a> tag whose type attribute value is *desc*. 
+in the tag, you can also find the *ref* attribute whose value is switch id.
+OK. Let's go back to the previous JavaScript code.
+
+#+BEGIN_EXAMPLE
+target.find('td a[type="desc"]').each( function(index, x) {
+  $(x).click( function(event) {showSwitchDescInformation($(x).attr('ref'));} );
+});
+#+END_EXAMPLE
+
