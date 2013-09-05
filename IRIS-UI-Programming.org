@@ -507,69 +507,73 @@ OK. That's it. Now I think you understand the following:
 
 As already mentioned, all the models are defined within 'js/models' directory.
 The role of each model is to synchronize their data with the controller's data. 
-Let's see the 'statusmodel.js' as an example. 
+Let's see the 'hostmodel.js' as an example. 
 
 #+BEGIN_EXAMPLE
-window.Status = Backbone.Model.extend({    
+window.Host = Backbone.Model.extend({
     defaults: {
-        host: 'localhost',
-        ofport: 6633,
-        uptime: 'unknown',
-        free: 0,
-        total: 0,
-        healthy: 'unknown',
-        modules: [],
-        moduleText: ''
+        lastSeen: 'never',
+        ip: ' ',
+        swport: ' ',
     },
-    
+});
+
+window.HostCollection = Backbone.Collection.extend({
+
+    model:Host,
+
     initialize:function () {
         var self = this;
-        console.log("fetching controller status");
+        //console.log("fetching host list")
         $.ajax({
-            url:hackBase + "/wm/core/health/json",
+            url:hackBase + "/wm/device/all/json",
             dataType:"json",
             success:function (data) {
-                console.log("fetched controller status: health");
-                self.set(data);
-                // console.log(self.toJSON());
-            },
-            error:function() {
-            	self.set(self.defaults);
+
+            	self.reset();
+            	
+                _.each(data, function(h) {
+                    if (h['attachmentPoint'].length > 0) {
+                        h.id = h.mac[0];
+                        h.swport = _.reduce(h['attachmentPoint'], function(memo, ap) {
+                            return memo + ap.switchDPID + "-" + ap.port + " "}, "");
+                        h.lastSeen = new Date(h.lastSeen).toLocaleString();
+                        self.add(h, {merge: true, silent: true});
+                    }
+                });
+                
+                self.trigger('add'); // batch redraws
             }
         });
-        $.ajax({
-            url:hackBase + "/wm/core/memory/json",
-            dataType:"json",
-            success:function (data) {
-                console.log("fetched controller status: memory");
-                self.set(data);
-                // console.log(self.toJSON());
-            },
-            error:function() {
-            	self.set(self.defaults);
-            }
-        });
-        $.ajax({
-            url:hackBase + "/wm/core/module/loaded/json",
-            dataType:"json",
-            success:function (data) {
-                console.log("fetched controller status: modules loaded");
-                // console.log(data);
-                self.set({modules:_.keys(data)});
-                self.set({moduleText:_.reduce(_.keys(data), function(s, m)
-                    {return s+m.replace("net.floodlightcontroller", "n.f")+", "}, '')});
-            },
-            error:function() {
-            	self.set({modules:[], moduleText:''});
-            }
-        });
+    },
+
+    fetch:function () {
+        this.initialize();
     }
 });
 #+END_EXAMPLE
 
-The first line defines a 'Status' model by calling 'Backbone' library's Model.extend method. 
-The 'default' represents the default status of the model (which is the status of the controller). 
-The most important part of the code is *initialize* method which calls ajax method 
-to load data from controller.
-If the ajax call succeeds, the loaded data replaces the 'default' values of the model. 
+This defines two models: *Host* and *HostCollection*. 
+The *HostCollection* is a collection of *Host*s. 
+
+The collection loads data from controller by doing ajax on */wm/device/all/json*.
+When the ajax call succeeds, it add each host information to the collection
+by calling *self.add* method after parsing each item of the list using the *_.each* method 
+(in the 'underscore' library).
+
+After all the item is added, it calls *self.trigger* to notify the user of this model
+to handle the event 'add'. 
+
+The *fetch* is just call *initialize*, so the two method does the same thing. 
+One thing to note is that you can access each model of the collection as follows:
+
+#+BEGIN_EXAMPLE
+_.each(collection.models, function(model) { 
+   // do something with the model
+});
+#+END_EXAMPLE
+
+You can find the usage example of this model within the 'periscope_devices.js' file
+and the *collectionTo* method defined in the 'periscope.js' file.
+
 
