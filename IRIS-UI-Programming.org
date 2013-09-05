@@ -559,6 +559,13 @@ by calling *self.add* method after parsing each item of the list using the *_.ea
 (in the 'underscore' library).
 After all the item is added, it calls *self.trigger* to notify the user of this model
 to handle the event 'add'. 
+You already have seen how to catch this event in your JavaScript function:
+
+#+BEGIN_EXAMPLE
+iris.switchCollection.on('add remove change', function() {
+  ...
+});
+#+END_EXAMPLE
 
 The *fetch* just calls *initialize*, so the two method does the same thing. 
 
