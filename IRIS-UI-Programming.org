@@ -498,7 +498,8 @@ OK. That's it. Now I think you understand the following:
 + Every subsection has a javascript function with the same name (for example, iris.<subsection name>)
   regardless it's hidden or not
 + The Role of the javascript function iris.<subsection name> is to pack required information 
-  into the subsection, regardless it's hidden or not
+  into the subsection, regardless it's hidden or not.
+  For that, if needed, you should synchronize your model with the controller.
 + When a subsection requires interactions with hidden subsections, you need to write 
   a rather complicated set of code. (this problem will be fixed in the next revision.) 
 
