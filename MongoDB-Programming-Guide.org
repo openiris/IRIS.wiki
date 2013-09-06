@@ -14,13 +14,13 @@ this.storageInstance = (OFMStorageManager) getModule(IStorageService.class);
 
 As above, we get the storage instance with getModule method.
 
-*CRUD operations*
+1. *CRUD operations*
  1. *Insertion*
  2. *Retrieval*
  3. *Update*
  4. *Deletion*
 
-*Other operations*
+2. *Other operations*
  1. *retrieveDBs*
  2. *dropDB*
  3. *ensureIndex*
