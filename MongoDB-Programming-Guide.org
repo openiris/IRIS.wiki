@@ -120,7 +120,15 @@ In most cases, we recommend you to use REST APIs for application programming.
 
 | URI  | Method | Description|
 |----------+-------+---------+------|
-| /wm/core/switch/all/<statType>/json   |GET|List all the inter-switch links. Note that these are only for switches connected to the same controller. This is not available in the 0.8 release.|
-| /wm/core/switch/<switchId>/<statType>/json      |    15 |      14 |
-| Arnold   |    17 |      13 |
+| /wm/core/controller/database|GET|List all the inter-switch links. No.|
+|/wm/core/controller/database/drop/{dbname}|    15 |      14 |
+|/wm/core/controller/database/{dbname}/{collection}/insert|    17 |      13 |
+|/wm/core/controller/database/{dbname}/{collection}/upsert|    17 |      13 |
+|/wm/core/controller/database/{dbname}/{collection}/update|    17 |      13 |
+|/wm/core/controller/database/{dbname}/{collection}/delete|    17 |      13 |
+|/wm/core/controller/database/{dbname}/{collection}/retrieve/all|    17 |      13 |
+|/wm/core/controller/database/{dbname}/{collection}/retrieve|    17 |      13 |
+|/wm/core/controller/database/{dbname}/{collection}/ensureindex|    17 |      13 |
+|/wm/core/controller/database/{dbname}/{collection}/dropindex|    17 |      13 |
+|/wm/core/controller/database/{dbname}/{collection}/getindex|    17 |      13 |
 #+TBLFM: @2$4=vmean($2..$3)
