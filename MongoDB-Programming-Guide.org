@@ -90,6 +90,17 @@ try {
 #+END_EXAMPLE
 This example is same as first retrieve example, except for the updateQuery uses $set. If you put $set at key position in updateQuery, all other key-value pairs are preserved. Otherwise, the whole data is replaced with updateQuery.  
 
+#+BEGIN_EXAMPLE
+...
+HashMap<String, Object>();
+query.put("key name", "value Amber");
+try {
+boolean result = storageInstance.delete(dbName, collection, query);
+} catch (StorageException e) {
+e.printStackTrace();
+...
+#+END_EXAMPLE
+This example blah 
 ** REST APIs for IRIS Storage
 
 In most cases, we recommend you to use REST APIs for application programming.  
