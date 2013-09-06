@@ -20,6 +20,14 @@ As above, we get the storage instance with getModule method.
  3. *Update*
  4. *Deletion*
 
+*Other operations*
+ 1. *retrieveDBs*
+ 2. *dropDB*
+ 3. *ensureIndex*
+ 4. *dropIndex*
+ 5. *ensureIndex*
+ 6. *getIndex*
+
 #+BEGIN_EXAMPLE
 ...	
 String dbName = "mydb";
@@ -100,7 +108,8 @@ boolean result = storageInstance.delete(dbName, collection, query);
 e.printStackTrace();
 ...
 #+END_EXAMPLE
-This example blah 
+In the above deletion example, the method deletes all the data that mathces {"key test":"value test"} in the storage. 
+
 ** REST APIs for IRIS Storage
 
 In most cases, we recommend you to use REST APIs for application programming.  
