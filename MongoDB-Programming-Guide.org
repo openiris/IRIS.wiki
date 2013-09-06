@@ -19,7 +19,7 @@ As above, we get the storage instance with getModule method.
  2. *Retrieval*
  3. *Update*
  4. *Deletion*
-
+                                                
 2. *Other operations*
  1. *retrieveDBs*
  2. *dropDB*
@@ -27,7 +27,8 @@ As above, we get the storage instance with getModule method.
  4. *dropIndex*
  5. *ensureIndex*
  6. *getIndex*
-
+*
+*Insertion*
 #+BEGIN_EXAMPLE
 ...	
 String dbName = "mydb";
@@ -47,6 +48,7 @@ try {
 #+END_EXAMPLE
 As you can see, insertion is very simple. You need database name, collection name, and data. The data you put in has to be either Map<String, Object> or String in JSON format.
 
+*Retrieval*
 #+BEGIN_EXAMPLE
 ...
 Map<String, Object> query = new HashMap<String, Object>();
@@ -64,6 +66,7 @@ try {
 #+END_EXAMPLE
 In the above retrieval example, the method retrieves all the data that mathces {"key test":"value test"} in the storage. 
 
+*Update*
 #+BEGIN_EXAMPLE
 ...
 HashMap<String, Object>();
@@ -97,7 +100,7 @@ try {
 ...
 #+END_EXAMPLE
 This example is same as first retrieve example, except for the updateQuery uses $set. If you put $set at key position in updateQuery, all other key-value pairs are preserved. Otherwise, the whole data is replaced with updateQuery.  
-
+*Deletion*
 #+BEGIN_EXAMPLE
 ...
 HashMap<String, Object>();
