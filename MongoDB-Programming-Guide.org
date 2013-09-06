@@ -4,9 +4,9 @@ This document explains how you can access MongoDB using IRIS Storage APIs.
 Through this guide, you will be able to learn how to make various IRIS modules and applications with a persistent storage. As you might already know, MongoDB provides Java driver with various powerful APIs as a default. IRIS Storage APIs are very similar to that of MongoDB's Java APIs. However, we tried our best to provide the ease of programming on top of that by hiding some MongoDB specific information. 
 Actually, there are two ways to program your modules or applications. First method is to use IRIS Storage Java APIs, and the other method is to use IRIS Storage REST APIs. 
 
-**Java APIs for IRIS Storage
+** Java APIs for IRIS Storage
 
-In most cases, we recommend you to use Java APIs for module programming. You need to understand **OFModule** and **OFModel** to develop modules for IRIS controller using the APIs.  
+In most cases, we recommend you to use Java APIs for module programming. You need to understand *OFModule* and *OFModel* to develop modules for IRIS controller using the APIs.  
 
 #+BEGIN_EXAMPLE
 this.storageInstance = (OFMStorageManager) getModule(IStorageService.class);
@@ -14,11 +14,11 @@ this.storageInstance = (OFMStorageManager) getModule(IStorageService.class);
 
 As above, we get the storage instance with getModule method.
 
-**CRUD operations**
-* 1. Insertion
-* 2. Retrieval
-* 3. Update
-* 4. Deletion
+*CRUD operations*
+ 1. *Insertion*
+ 2. *Retrieval*
+ 3. *Update*
+ 4. *Deletion*
 
 #+BEGIN_EXAMPLE
 ...	
@@ -39,7 +39,7 @@ try {
 #+END_EXAMPLE
 As you can see, insertion is very simple. You need database name, collection name, and data. The data you put in has to be either Map<String, Object> or String in JSON format.
 
-<pre><code>
+#+BEGIN_EXAMPLE
 ...
 Map<String, Object> query = new HashMap<String, Object>();
 query.put("key test", "value test");
@@ -53,10 +53,10 @@ try {
 	e.printStackTrace();
 }
 ...
-</pre></code>
+#+END_EXAMPLE
 In the above retrieval example, the method retrieves all the data that mathces {"key test":"value test"} in the storage. 
 
-<pre><code>
+#+BEGIN_EXAMPLE
 ...
 HashMap<String, Object>();
 key.put("key test", "value test");
@@ -67,10 +67,10 @@ try {
 } catch (StorageException e) {
        e.printStackTrace();
 }
-</pre></code>
+#+END_EXAMPLE
 In the above example, The key is used to find data that matches, and after finding the data, data is replaced with updateQuery. The whole data is replaced with updateQuery. Unless updateQuery has all the key-value pairs, some key-value paris in the original will be lost. To prevent this from happening, you can use $set in the key field. This is explained in the next example.
 
-<pre><code>
+#+BEGIN_EXAMPLE
 ...
 Map<String, Object> key = new HashMap<String, Object>();
 key.put("key test", "value test");
@@ -87,9 +87,9 @@ try {
 	e.printStackTrace();
 }
 ...
-</pre></code>
+#+END_EXAMPLE
 This example is same as first retrieve example, except for the updateQuery uses $set. If you put $set at key position in updateQuery, all other key-value pairs are preserved. Otherwise, the whole data is replaced with updateQuery.  
 
-**REST APIs for IRIS Storage**
+** REST APIs for IRIS Storage
 
 In most cases, we recommend you to use REST APIs for application programming.  
