@@ -6,15 +6,19 @@ Actually, there are two ways to program your modules or applications. First meth
 
 **Java APIs for IRIS Storage**
 
-In most cases, we recommend you to use Java APIs for module programming. You need to understand OFModule and OFModel to develop modules for IRIS controller using the APIs.  
+In most cases, we recommend you to use Java APIs for module programming. You need to understand **OFModule** and **OFModel** to develop modules for IRIS controller using the APIs.  
 
-<pre><code>
-this.storageInstance = (OFMStorageManager) getModule(IStorageService.class);
-</code></pre>
-
+<pre><code>this.storageInstance = (OFMStorageManager) getModule(IStorageService.class);</code></pre>
 As above, we get the storage instance with getModule method.
 
-<pre><code>	
+**CRUD operations**
+* 1. Insertion
+* 2. Retrieval
+* 3. Update
+* 4. Deletion
+
+<pre><code>
+...	
 String dbName = "mydb";
 String collection = "test";
 Map<String, Object> data = new HashMap<String, Object>();
@@ -28,7 +32,26 @@ try {
 		e.printStackTrace();
 	}
 }
-</code></pre>
+...
+</pre></code>
+As you can see, insertion is very simple. You need database name, collection name, and data. The data you put in has to be either Map<String, Object> or String in JSON format.
+
+<pre><code>
+...
+Map<String, Object> query = new HashMap<String, Object>();
+query.put("key test", "value test");
+
+try {
+	List<Map<String, Object>> result = storageInstance.retrieve(dbName, collection, query);
+                for(Map<String, Object> m : result) {
+		System.out.println(m);
+	}
+} catch (StorageException e) {
+	e.printStackTrace();
+}
+...
+</pre></code>
+
 **REST APIs for IRIS Storage**
 
 In most cases, we recommend you to use REST APIs for application programming.  
