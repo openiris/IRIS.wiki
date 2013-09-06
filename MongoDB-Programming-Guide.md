@@ -7,7 +7,8 @@ Actually, there are two ways to program your modules or applications. First meth
 **Java APIs for IRIS Storage**
 
 In most cases, we recommend you to use Java APIs for module programming.  
-`							String dbName = "mydb";
+`							
+String dbName = "mydb";
 							String collection = "test";
 							Map<String, Object> data = new HashMap<String, Object>();
 							data.put("key test", "value test");
