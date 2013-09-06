@@ -52,26 +52,23 @@ try {
 ...
 </pre></code>
 In the above retrieval example, the method retrieves all the data that mathces {"key test":"value test"} in the storage. 
+
 <pre><code>
 ...
 HashMap<String, Object>();
 key.put("key test", "value test");
-
 query = new HashMap<String, Object>();
 query.put("key age", "value 40");
-
 try {
        storageInstance.update(dbName, collection, key, query);
 } catch (StorageException e) {
        e.printStackTrace();
 }
-
 </pre></code>
-
+In the above example, The key is used to find data that matches, and after finding the data, data is replaced with updateQuery. The whole data is replaced with updateQuery. Unless updateQuery has all the key-value pairs, some key-value paris in the original will be lost. To prevent this from happening, you can use $set in the key field. This is explained in the next example.
 
 <pre><code>
 ...
-// This example#1 is for updating 
 Map<String, Object> key = new HashMap<String, Object>();
 key.put("key test", "value test");
 							
@@ -88,8 +85,7 @@ try {
 }
 ...
 </pre></code>
-In the above example, the retrieve method is very similar to the insert method, except for the retrieve method take two parameters instead of one. The key is used to find data that matches, and after finding the data, data is replaced with updateQuery. However, if you put $set at key position in updateQuery, all other key-value pairs are preserved. Otherwise, the whole data is replaced with updateQuery.  
-
+This example is same as first retrieve example, except for the updateQuery uses $set. If you put $set at key position in updateQuery, all other key-value pairs are preserved. Otherwise, the whole data is replaced with updateQuery.  
 
 **REST APIs for IRIS Storage**
 
