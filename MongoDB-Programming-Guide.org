@@ -27,7 +27,7 @@ As above, we get the storage instance with getModule method.
  4. *dropIndex*
  5. *ensureIndex*
  6. *getIndex*
-*
+
 *Insertion*
 #+BEGIN_EXAMPLE
 ...	
@@ -99,7 +99,8 @@ try {
 }
 ...
 #+END_EXAMPLE
-This example is same as first retrieve example, except for the updateQuery uses $set. If you put $set at key position in updateQuery, all other key-value pairs are preserved. Otherwise, the whole data is replaced with updateQuery.  
+This example is same as first retrieve example, except for the updateQuery uses $set. If you put $set at key position in updateQuery, all other key-value pairs are preserved. Otherwise, the whole data is replaced with updateQuery.
+ 
 *Deletion*
 #+BEGIN_EXAMPLE
 ...
