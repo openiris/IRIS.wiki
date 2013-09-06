@@ -8,6 +8,7 @@ Actually, there are two ways to program your modules or applications. First meth
 
 In most cases, we recommend you to use Java APIs for module programming. You need to understand OFModule and OFModel to develop modules for IRIS controller using the APIs.  
 `		this.storageInstance = (OFMStorageManager) getModule(IStorageService.class);`
+
 As above, we get the storage instance with getModule method.
 
 **REST APIs for IRIS Storage**
