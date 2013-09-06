@@ -51,7 +51,28 @@ try {
 }
 ...
 </pre></code>
+In the above retrieval example, the method retrieves all the data that mathces {"key test":"value test"} in the storage. 
 
+<pre><code>
+...
+// This example#1 is for updating 
+Map<String, Object> key = new HashMap<String, Object>();
+key.put("key test", "value test");
+							
+query = new HashMap<String, Object>();
+query.put("key age", "value 30");
+							
+Map<String, Object> updateQuery = new HashMap<String, Object>();
+updateQuery.put("$set", query);
+							
+try {
+	storageInstance.update(dbName, collection, key, updateQuery);
+} catch (StorageException e) {
+	e.printStackTrace();
+}
+...
+</pre></code>
+ 
 **REST APIs for IRIS Storage**
 
 In most cases, we recommend you to use REST APIs for application programming.  
