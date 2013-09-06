@@ -8,7 +8,10 @@ Actually, there are two ways to program your modules or applications. First meth
 
 In most cases, we recommend you to use Java APIs for module programming. You need to understand **OFModule** and **OFModel** to develop modules for IRIS controller using the APIs.  
 
-<pre><code>this.storageInstance = (OFMStorageManager) getModule(IStorageService.class);</code></pre>
+#+BEGIN_EXAMPLE
+this.storageInstance = (OFMStorageManager) getModule(IStorageService.class);
+#+END_EXAMPLE
+
 As above, we get the storage instance with getModule method.
 
 **CRUD operations**
@@ -17,7 +20,7 @@ As above, we get the storage instance with getModule method.
 * 3. Update
 * 4. Deletion
 
-<pre><code>
+#+BEGIN_EXAMPLE
 ...	
 String dbName = "mydb";
 String collection = "test";
@@ -33,7 +36,7 @@ try {
 	}
 }
 ...
-</pre></code>
+#+END_EXAMPLE
 As you can see, insertion is very simple. You need database name, collection name, and data. The data you put in has to be either Map<String, Object> or String in JSON format.
 
 <pre><code>
