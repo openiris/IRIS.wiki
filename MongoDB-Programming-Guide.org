@@ -120,7 +120,7 @@ In most cases, we recommend you to use REST APIs for application programming.
 
 | URI  | Method | Description|
 |----------+-------+---------+------|
-| /wm/core/controller/database|GET|List all the inter-switch links. No.|
+| /wm/core/controller/database|GET|List all the in JSON style very very inter-switch links. No.|
 |/wm/core/controller/database/drop/{dbname}|    15 |      14 |
 |/wm/core/controller/database/{dbname}/{collection}/insert|    17 |      13 |
 |/wm/core/controller/database/{dbname}/{collection}/upsert|    17 |      13 |
