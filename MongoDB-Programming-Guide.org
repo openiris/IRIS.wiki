@@ -124,10 +124,10 @@ In most cases, we recommend you to use REST APIs for application programming.
 |/wm/core/controller/database/drop/{dbname}|GET|to drop a database. |
 |/wm/core/controller/database/{dbname}/{collection}/insert|POST|inserts data into persistent storage. |
 |/wm/core/controller/database/{dbname}/{collection}/upsert|POST|upserts data into persistent storage. |
-|/wm/core/controller/database/{dbname}/{collection}/update|POST|/wm/core/controller/database/{dbname}/{collection}/update|
-|/wm/core/controller/database/{dbname}/{collection}/delete|POST|/wm/core/controller/database/{dbname}/{collection}/delete|
-|/wm/core/controller/database/{dbname}/{collection}/retrieve/all|POST|retrieves all data from a certain collection in persistent storage|
-|/wm/core/controller/database/{dbname}/{collection}/retrieve|POST|retrieves specific data from a certain collection in persistent storage. |
-|/wm/core/controller/database/{dbname}/{collection}/ensureindex|POST|assign a unique key-value pair index at a certain collection in persistent storage.|
-|/wm/core/controller/database/{dbname}/{collection}/dropindex|POST|remove a key-value pair index at a certain collection in persistent storage.|
-|/wm/core/controller/database/{dbname}/{collection}/getindex|GET|retrieve all key-value indexes at a certain collection in persistent storage. |
+|/wm/core/controller/database/{dbname}/{collection}/update|POST|updates data into persistent storage.|
+|/wm/core/controller/database/{dbname}/{collection}/delete|POST|deletes data from persistent storage.|
+|/wm/core/controller/database/{dbname}/{collection}/retrieve/all|POST|retrieves all data from a certain collection in persistent storage.|
+|/wm/core/controller/database/{dbname}/{collection}/retrieve|POST|retrieves specific data from a certain collection in persistent storage.|
+|/wm/core/controller/database/{dbname}/{collection}/ensureindex|POST|assigns a unique key-value pair index at a certain collection in persistent storage.|
+|/wm/core/controller/database/{dbname}/{collection}/dropindex|POST|removes a key-value pair index at a certain collection in persistent storage.|
+|/wm/core/controller/database/{dbname}/{collection}/getindex|GET|retrieves all key-value indexes at a certain collection in persistent storage.|
