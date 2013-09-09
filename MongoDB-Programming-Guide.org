@@ -116,7 +116,12 @@ In the above deletion example, the method deletes all the data that mathces {"ke
 
 ** REST APIs for IRIS Storage
 
-In most cases, we recommend you to use REST APIs for application programming.  
+You can use the below REST APIs to develop applications utilizing IRIS Storage features. The API is available at port 8080 of the controller.
+
+An example REST call is:
+#+BEGIN_EXAMPLE
+curl http://localhost:8080/wm/core/controller/database
+#+END_EXAMPLE
 
 | URI  | Method | Description|
 |----------+-------+---------|
