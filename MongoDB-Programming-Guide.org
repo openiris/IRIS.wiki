@@ -120,15 +120,14 @@ In most cases, we recommend you to use REST APIs for application programming.
 
 | URI  | Method | Description|
 |----------+-------+---------|
-|/wm/core/controller/database|GET|List all the in JSON style very very inter-switch links. No.|
-|/wm/core/controller/database/drop/{dbname}|POST|      14 |
-|/wm/core/controller/database/{dbname}/{collection}/insert|    17 |      13 |
-|/wm/core/controller/database/{dbname}/{collection}/upsert|    17 |      13 |
-|/wm/core/controller/database/{dbname}/{collection}/update|    17 |      13 |
-|/wm/core/controller/database/{dbname}/{collection}/delete|    17 |      13 |
-|/wm/core/controller/database/{dbname}/{collection}/retrieve/all|    17 |      13 |
-|/wm/core/controller/database/{dbname}/{collection}/retrieve|    17 |      13 |
-|/wm/core/controller/database/{dbname}/{collection}/ensureindex|    17 |      13 |
-|/wm/core/controller/database/{dbname}/{collection}/dropindex|    17 |      13 |
-|/wm/core/controller/database/{dbname}/{collection}/getindex|    17 |      13 |
-#+TBLFM: @2$4=vmean($2..$3)
+|/wm/core/controller/database|GET|retrieve names of databases as a List.|
+|/wm/core/controller/database/drop/{dbname}|GET|to drop a database. |
+|/wm/core/controller/database/{dbname}/{collection}/insert|POST|inserts data into persistent storage. |
+|/wm/core/controller/database/{dbname}/{collection}/upsert|POST|upserts data into persistent storage. |
+|/wm/core/controller/database/{dbname}/{collection}/update|POST|/wm/core/controller/database/{dbname}/{collection}/update|
+|/wm/core/controller/database/{dbname}/{collection}/delete|POST|/wm/core/controller/database/{dbname}/{collection}/delete|
+|/wm/core/controller/database/{dbname}/{collection}/retrieve/all|POST|retrieves all data from a certain collection in persistent storage|
+|/wm/core/controller/database/{dbname}/{collection}/retrieve|POST|retrieves specific data from a certain collection in persistent storage. |
+|/wm/core/controller/database/{dbname}/{collection}/ensureindex|POST|assign a unique key-value pair index at a certain collection in persistent storage.|
+|/wm/core/controller/database/{dbname}/{collection}/dropindex|POST|remove a key-value pair index at a certain collection in persistent storage.|
+|/wm/core/controller/database/{dbname}/{collection}/getindex|GET|retrieve all key-value indexes at a certain collection in persistent storage. |
