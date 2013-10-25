@@ -113,7 +113,6 @@ This method is called after a connection to a switch is released. In *OFMLearnin
 **** a few words on OFModel
 
 + IRIS Model Programmer usually wraps important data using *OFModel*.
-+ Using *OFModel*'s utility methods, you can save your important data into *MongoDB*.
 + By overriding *getAllRestApi* of *OFModel* you can easily create REST APIs to manipulate your data.
 
 In most cases, a module has central data structures that hold important information. IRIS *OFModel* class is for such data. You usually wrap your data structures with a class that inherits *OFModel*. (Of course, this is not mandatory.) 
