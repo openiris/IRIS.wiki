@@ -3,7 +3,6 @@ This document explains how to make a set of REST APIs that exports your module f
 As explained in the [[https://github.com/bjlee72/IRIS/wiki/Module-Programming-Guide][Module Programming Guide]], the key component that you should understand in our REST programming model is *OFModel*. 
 
 + IRIS Model Programmers usually wraps their important data using *OFModel*.
-+ Using *OFModel*'s utility methods, you can save your important data into *MongoDB*.
 + By overriding the *getAllRestApi* method of *OFModel*, you can easily create REST APIs to manipulate your data.
 
 *** The most basic implementation method
