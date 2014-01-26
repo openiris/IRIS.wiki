@@ -17,11 +17,13 @@ import org.openflow.protocol.ver1_0.types.OFFlowWildcards;
 import org.openflow.protocol.ver1_0.types.OFMessageType;
 #+END_EXAMPLE
 
-Just change the strings such as 'ver1_0.messages' and 'ver1_0.types' into 'interfaces'. Then all the required types will be correctly resolved without any compilation errors. And you might need following declaration as well.
+Just change the strings such as 'ver1_0.messages' and 'ver1_0.types' into 'interfaces'. Then all the required types will be correctly resolved without any compilation errors. And you might need following declaration as well. 
 
 #+BEGIN_EXAMPLE
 import org.openflow.protocol.OFPort;
 #+END_EXAMPLE
+
+You should remember is that, from now on, you should manipulate all OFMessage objects through their interfaces. You should not manipulate them by their class representations. This is to guarantee the compatibility between Openflow versions. 
 
 *** 2. initialize()
 
@@ -90,4 +92,55 @@ if ( pd.isMaxSpeedSupported() )
 #+END_EXAMPLE
 
 As you can see, the *current_speed* field is supported in Openflow 1.3.2, but not in Openflow 1.0.0. Thus, before calling the associated accessor, you should first check that you can actually use the accessor using *isCurrSpeedSupported* method. If you skip this step, an *UnsupportedOperationException* will be thrown when you call *setCurrSpeed* or *getCurrSpeed*. 
+
+*** 5. Bitmask fields
+
+When you are to manipulate bitmask fields such as port config or port state, there are multiple convenience accessors that allow you manipulate them easily. For example, *config* field of *OFPortDesc* is actually a bitmask field that allows multiple bits to be set simultaneously. To check if a specific bitmask is set, you can use get accessor of the field because it returns a set of all bitmask object set to the field. 
+
+#+BEGIN_EXAMPLE
+// port is a reference to OFPortDesc object.
+if (port.getConfig().contains(OFPortConfig.PORT_DOWN))
+	return false;
+#+END_EXAMPLE
+
+You can also set multiple bitmask simultaneously to the field by calling one of the designated set accessors.
+
+#+BEGIN_EXAMPLE
+// port is a reference to OFPortDesc object.
+port.setConfig(OFPortConfig.PORT_DOWN, OFPortConfig.LINK_DOWN); // just an example
+#+END_EXAMPLE
+
+One problem of bitmask fields is that some bitmask field requires complex manipulation.
+
+#+BEGIN_EXAMPLE
+// match is a reference to OFMatch.Builder object.
+if ( match.isWildcardsSupported() ) {
+	int mask = 32 - prefix;
+	if (which.equals(STR_NW_DST)) {
+		match.setNetworkDestination(ip);
+		match.setWildcardsWire((match.getWildcardsWire() & ~OFBFlowWildcard.NW_DST_MASK) | 
+			(mask << OFBFlowWildcard.NW_DST_SHIFT));
+	} else if (which.equals(STR_NW_SRC)) {
+		match.setNetworkSource(ip);
+		match.setWildcardsWire((match.getWildcardsWire() & ~OFBFlowWildcard.NW_SRC_MASK) | 
+			(mask << OFBFlowWildcard.NW_SRC_SHIFT));
+	}
+}
+#+END_EXAMPLE
+
+To facilitate such manipulation, as you can see from the above example, IRIS provides with *setXXXWire()* and *getXXXWire()* methods that enables direct manipulation of underling bit representation. Further, there are some manually-crafted *OFB* classes (under org.openflow.protocol. 'B' stands for Bitmask.) are provided. Those classes contains all the constants required to manipulate the fields. 
+
+*** 6. Builder
+
+To mitigate the difference between *OFMatch* (1.0.0) and *OFMatchOxm* (1.3.2), we follows the well-known builder  pattern. That means if you want to create OFMatch or OFMatchOxm objects, you should follow below patterns.
+
+#+BEGIN_EXAMPLE
+OFMatch.Builder builder = OFMessageFactory.createMatchBuilder(sw.getVersion());
+// if sw.getVersion() == 0x01, the OFMatch.Builder is for OFMatch.
+// else if sw.getVersion() > 0x01, the OFMatch.Builder is for OFMatchOxm.
+
+// manipulate the builder object in just the same way of manipulating 
+// OFMatch or OFMatchOxm directly.
+OFMatch real_object = builder.build(); // OFMatch object or OFMatchOxm object is returned.
+#+END_EXAMPLE
 
