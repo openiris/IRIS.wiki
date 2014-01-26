@@ -1,4 +1,4 @@
-This page provides you with guidelines to port Openflow 1.0.0 modules to support 1.3.2 as well. This document itself is not stable because the current compatibility layer of IRIS is also not stable. 
+This page provides you with guidelines to port Openflow 1.0.0 modules to support 1.3.2 as well. This document itself is not stable because the current compatibility layer of IRIS is also not stable. As we designed the compatibility layer is much similar to existing OpenflowJ library, the porting procedure will not be that painful.
 
 *** 1. Change import declarations
 
