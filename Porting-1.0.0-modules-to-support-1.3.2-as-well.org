@@ -139,8 +139,9 @@ OFMatch.Builder builder = OFMessageFactory.createMatchBuilder(sw.getVersion());
 // if sw.getVersion() == 0x01, the OFMatch.Builder is for OFMatch.
 // else if sw.getVersion() > 0x01, the OFMatch.Builder is for OFMatchOxm.
 
-// manipulate the builder object in just the same way of manipulating 
-// OFMatch or OFMatchOxm directly.
+... manipulate the builder object in just the same way of manipulating 
+        OFMatch or OFMatchOxm directly ...
+
 OFMatch real_object = builder.build(); // OFMatch object or OFMatchOxm object is returned.
 #+END_EXAMPLE
 
