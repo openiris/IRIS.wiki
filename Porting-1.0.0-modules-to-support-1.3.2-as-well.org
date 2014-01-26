@@ -145,6 +145,12 @@ OFMatch.Builder builder = OFMessageFactory.createMatchBuilder(sw.getVersion());
 OFMatch real_object = builder.build(); // OFMatch object or OFMatchOxm object is returned.
 #+END_EXAMPLE
 
+Of course, you can create an object of a specific type if you want to.
+
+#+BEGIN_EXAMPLE
+OFMatchOxm match = OFMessageFactory.createMatchOxm(m.getVersion());
+#+END_EXAMPLE
+
 *** 7. More detail
 
 You can find more detail in the source code or upcoming Javadoc. The Javadoc document will be released after all the debugging is done and finally the *openflowgenerator* branch is merged into *master* branch.
