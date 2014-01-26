@@ -12,7 +12,7 @@ This is IRIS main documentation page. Further documentations are added per-reque
 
 ## Porting Guide
 
-1. [Porting 1.0.0 modules to support 1.3.2 as well](https://github.com/bjlee72/IRIS/wiki/IRIS-compatibility-programming)
+1. [Porting 1.0.0 modules to support 1.3.2 as well (Currently, for internal developers)](https://github.com/bjlee72/IRIS/wiki/IRIS-compatibility-programming)
 
 ## In-depth explanation of IRIS key modules
 
