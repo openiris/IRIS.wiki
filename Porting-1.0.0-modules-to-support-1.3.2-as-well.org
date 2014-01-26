@@ -53,3 +53,14 @@ registerFilter(
 	}
 );
 #+END_EXAMPLE
+
+*** 3. Creating OFMessage objects
+
+To create *OFMessage* objects, now you should use *OFMessageFactory.createXXX(byte version)* methods instead of constructors and *newInstance()* factory methods. The methods share a common argument, a version number. That is, to create a OFMessage object, you should have a version number. There are two way to get the version number: First is to call *IOFSwitch.getVersion()* method, and the second is to call *OFMessage.getVersion()* method. If you are to create a OFMessage object in response to a message from switch, you should always use the second method. Thus, the first method is kind of a last-resort when you don't have any designated incoming message. 
+
+#+BEGIN_EXAMPLE
+// m is an OFMessage object!
+OFPacketOut po = OFMessageFactory.createPacketOut(m.getVersion());
+#+END_EXAMPLE
+
+One thing you should know is that a *null* reference will be returned when the specified version does not allow the creation of requested OFMessage object. 
