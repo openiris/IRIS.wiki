@@ -10,6 +10,10 @@ This is IRIS main documentation page. Further documentations are added per-reque
 6. [IRIS UI](https://github.com/bjlee72/IRIS/wiki/IRIS-UI)
 7. [IRIS UI Programming](https://github.com/bjlee72/IRIS/wiki/IRIS-UI-Programming)
 
+## Porting Guide
+
+1. [Porting 1.0.0 modules to support 1.3.2 as well](https://github.com/bjlee72/IRIS/wiki/IRIS-compatibility-programming)
+
 ## In-depth explanation of IRIS key modules
 
 1. TBD.
