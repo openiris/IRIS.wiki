@@ -1,0 +1,55 @@
+This page provides you with guidelines to port Openflow 1.0.0 modules to support 1.3.2 as well. This document itself is not stable because the current compatibility layer of IRIS is also not stable. 
+
+*** 1. Change import declarations
+
+You might have many import declarations at the top of your Java files. the files might contains following lines: 
+
+#+BEGIN_EXAMPLE
+import org.openflow.protocol.ver1_0.messages.OFAction;
+import org.openflow.protocol.ver1_0.messages.OFActionOutput;
+import org.openflow.protocol.ver1_0.messages.OFFlowMod;
+import org.openflow.protocol.ver1_0.messages.OFMatch;
+import org.openflow.protocol.ver1_0.messages.OFPacketIn;
+import org.openflow.protocol.ver1_0.messages.OFPacketOut;
+import org.openflow.protocol.ver1_0.types.OFFlowModCommand;
+import org.openflow.protocol.ver1_0.types.OFFlowModFlags;
+import org.openflow.protocol.ver1_0.types.OFFlowWildcards;
+import org.openflow.protocol.ver1_0.types.OFMessageType;
+#+END_EXAMPLE
+
+Just change the strings such as 'ver1_0.messages' and 'ver1_0.types' into 'interfaces'. Then all the required types will be correctly resolved without any compilation errors. And you might need following declaration as well.
+
+#+BEGIN_EXAMPLE
+import org.openflow.protocol.OFPort;
+#+END_EXAMPLE
+
+*** 2. initialize()
+
+In the *initialize()* method of your module, you might have create a reference to *protocol adapter version 1.0*. But now all the protocol adapters are merged into a class called *OFProtocol*, whose role is to do some handshaking procedure specified in the Openflow document. Thus, you should change the line as follows:
+
+#+BEGIN_EXAMPLE
+this.protocol = getController().getProtocol();
+#+END_EXAMPLE
+
+Next, you should change codes to call *registerFilter* method. As the *registerFilter* implementation has been changed, you should follow a new rule. Just see codes below. You can also easily find that the codes which checks protocol version has been removed. As we now use a compatibility layer, you should not rely on such codes except for very rare cases.
+
+#+BEGIN_EXAMPLE
+registerFilter(
+	OFMessageType.PACKET_IN, 
+	new OFMFilter() {
+		@Override
+		public boolean filter(OFMessage m) {
+			// we process all PACKET_IN regardless of its version.
+			OFPacketIn pi = (OFPacketIn) m;
+						
+			// this checks if the Packet-In is for LLDP!
+			// This is very important to guarantee maximum performance. (-_-;)
+			if ( pi.getData()[12] != (byte)0x88 || pi.getData()[13] != (byte)0xcc ) {
+				// this packet is not mine!
+				return false;
+			}
+			return true;
+		}
+	}
+);
+#+END_EXAMPLE
