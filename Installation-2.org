@@ -16,16 +16,17 @@ etri.sdn.controller.app.basic.BasicOFController.jar
 etri.sdn.controller.app.simple.SimpleOFController.jar
 Before starting the IRIS controller, you should also check the configuration file. Under the root directory, you can easily find the configuration file named ‘torpedo.properties’. By opening the file, you can see following codes.
 
-`watcher-num = 2`
-`storage-ip = X.X.X.X`
-`storage-port = YYYY`
-`storage-default-db = mydb`
-`etri.sdn.controller.app.simple.SimpleOFController.instance-num = 6`
-`etri.sdn.controller.app.simple.SimpleOFController.role = MASTER`
-`etri.sdn.controller.app.simple.SimpleOFController.run = true`
-`etri.sdn.controller.app.basic.BasicOFController.instance-num = 6`
-`etri.sdn.controller.app.basic.BasicOFController.role = MASTER`
-`etri.sdn.controller.app.basic.BasicOFController.run = false`
+watcher-num = 2
+storage-ip = X.X.X.X
+storage-port = YYYY
+storage-default-db = mydb
+etri.sdn.controller.app.simple.SimpleOFController.instance-num = 6
+etri.sdn.controller.app.simple.SimpleOFController.role = MASTER
+etri.sdn.controller.app.simple.SimpleOFController.run = true
+etri.sdn.controller.app.basic.BasicOFController.instance-num = 6
+etri.sdn.controller.app.basic.BasicOFController.role = MASTER
+etri.sdn.controller.app.basic.BasicOFController.run = false
+
 With the above basic configuration, you probably have no problem in executing IRIS in most circumstances. But you should beware to enter the correct MongoDB IP Address and port number in this configuration. After that, you are free to go. Of course some part of this configuration you probably don’t understand, but that’s OK. You will later find the document which explains all the details of this file.
 
 # Kick IRIS to start
