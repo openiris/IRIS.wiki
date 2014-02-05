@@ -34,7 +34,7 @@ With the above basic configuration, you probably have no problem in executing IR
 
 ** Kick IRIS to start 
 
-There are two different methods to execute IRIS. One is to run IRIS within Eclipse, which is a good method when you are a developer who searches for a way to use IRIS in your environment. For that, you should import the whole source tree as a part of your workspace by Import --> General --> Existing Projects into Workspace. After that, you can execute the IRIS system by running *etri.sdn.controller.Main" as a Java Application.
+There are two different methods to execute IRIS. One is to run IRIS within Eclipse, which is a good method when you are a developer who searches for a way to use IRIS in your environment. For that, you should import the whole source tree as a part of your workspace by Import --> General --> Existing Projects into Workspace. After that, you can execute the IRIS system by running *etri.sdn.controller.Main* as a Java Application.
 
 However, in most cases, you can run IRIS by typing the following command:
 
