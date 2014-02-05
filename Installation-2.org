@@ -1,9 +1,9 @@
-This document explains how to install IRIS on top of your server, desktop, notebook, etc. 
+This document explains how to install IRIS standard 1.0.0 on top of your server, desktop, notebook, etc. 
 
 ** Prerequisite
 
-You should install MongoDB somewhere in the network that you can access. 
-We do not cover the detail of the MongoDB installation. 
+You should install JDK 1.7 somewhere in the network that you can access. 
+We do not cover the detail of the JDK 1.7 installation. 
 
 ** download 
 
@@ -22,9 +22,6 @@ Before starting the IRIS controller, you should also check the configuration fil
 
 #+BEGIN_EXAMPLE
 watcher-num = 2
-storage-ip = X.X.X.X
-storage-port = YYYY
-storage-default-db = mydb
 etri.sdn.controller.app.simple.SimpleOFController.instance-num = 6
 etri.sdn.controller.app.simple.SimpleOFController.role = MASTER
 etri.sdn.controller.app.simple.SimpleOFController.run = true
@@ -33,11 +30,11 @@ etri.sdn.controller.app.basic.BasicOFController.role = MASTER
 etri.sdn.controller.app.basic.BasicOFController.run = false
 #+END_EXAMPLE
 
-With the above basic configuration, you probably have no problem in executing IRIS in most circumstances. But you should beware to enter the correct MongoDB IP Address and port number in this configuration. After that, you are free to go. Of course some part of this configuration you probably don't understand, but that's OK. You will later find the document which explains all the details of this file. 
+With the above basic configuration, you probably have no problem in executing IRIS in most circumstances. 
 
 ** Kick IRIS to start 
 
-There are two different methods to execute IRIS. One is to run IRIS within Eclipse, which is a good method when you are a developer who searchers for a way to use IRIS in your environment. For that, you should import the whole source tree as a part of your workspace by Import --> General --> Existing Projects into Workspace. 
+There are two different methods to execute IRIS. One is to run IRIS within Eclipse, which is a good method when you are a developer who searches for a way to use IRIS in your environment. For that, you should import the whole source tree as a part of your workspace by Import --> General --> Existing Projects into Workspace. 
 
 However, in most cases, you can run IRIS by typing the following command:
 
