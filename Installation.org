@@ -1,4 +1,4 @@
-This document explains how to install IRIS standard 1.0.0 on top of your server, desktop, notebook, etc. We refer to IRIS standard package unless otherwise noted.
+This document explains how to install [[http://bjlee72.github.io/IRIS/releases/Iris-standard-1.0.0.tar.gz][IRIS standard 1.0.0]] on top of your server, desktop, notebook, etc. We refer to IRIS standard package unless otherwise noted.
 
 ** Prerequisite
 
@@ -52,7 +52,7 @@ etri.sdn.controller.app.simple.SimpleOFController.run = true
 
 ** IRIS-DB Installation 
 
-The IRIS-DB package provides a MongoDB connection module (currently we tested with MongoDB 2.0.4, but it should work with other versions also) and a firewall application on top of Iris standard. This means IRIS-DB requires additional configurations to make it work. You should install [[http://www.mongodb.org/][MongoDB]]. We do not cover the detail of the MongoDB installation.
+The [[http://bjlee72.github.io/IRIS/releases/Iris-db-1.0.0.tar.gz][IRIS-DB 1.0.0]] package provides a MongoDB connection module (currently we tested with MongoDB 2.0.4, but it should work with other versions also) and a firewall application on top of Iris standard. This means IRIS-DB requires additional configurations to make it work. You should install [[http://www.mongodb.org/][MongoDB]]. We do not cover the detail of the MongoDB installation.
 You will have three additional properties related to storage when you download IRIS-DB package. 
 
 
@@ -76,7 +76,7 @@ The storage-ip is the IP address of a host that runs MongoDB, and the storage-po
 
 ** IRIS-L2SW Installation 
 
-The IRIS-L2SW package provides minimal modules for Ethernet Layer connectivity. This is very useful for L2 level bench mark testing such as CBench test.
+The [[http://bjlee72.github.io/IRIS/releases/Iris-l2sw-1.0.0.tar.gz][IRIS-L2SW 1.0.0]] package provides minimal modules for Ethernet Layer connectivity. This is very useful for L2 level bench mark testing such as CBench test.
 
 + etri.sdn.controller.app.basic.BasicOFController.jar
 In this jar, LearningMac module, and some basic UI modules are packaged.
