@@ -52,7 +52,7 @@ etri.sdn.controller.app.simple.SimpleOFController.run = true
 
 ** IRIS-DB Installation 
 
-The IRIS-DB package provides a MongoDB connection module and a firewall application on top of Iris standard. This means IRIS-DB requires additional configurations to make it work. You should install [[http://www.mongodb.org/][MongoDB]]. We do not cover the detail of the MongoDB installation.
+The IRIS-DB package provides a MongoDB connection module (currently we tested with MongoDB 2.0.4, but it should work with other versions also) and a firewall application on top of Iris standard. This means IRIS-DB requires additional configurations to make it work. You should install [[http://www.mongodb.org/][MongoDB]]. We do not cover the detail of the MongoDB installation.
 You will have three additional properties related to storage when you download IRIS-DB package. 
 
 
@@ -72,4 +72,12 @@ etri.sdn.controller.app.basic.BasicOFController.run = false
 + storage-ip = X.X.X.X
 + storage-port = YYYY
 + storage-default-db = ZZZZ
-The storage-ip is the IP address of a host that runs MongoDB, and the storage-port is the port number of that host. The default port number for MongoDB is 27017. 
+The storage-ip is the IP address of a host that runs MongoDB, and the storage-port is the port number of that host. The default port number for MongoDB is 27017. The storage-default-db is a name of database. You can name it anything suitable for your use.
+
+** IRIS-L2SW Installation 
+
+The IRIS-L2SW package provides minimal modules for Ethernet Layer connectivity. 
++ etri.sdn.controller.app.basic.BasicOFController.jar
+In this jar, LearningMac module, and basic UI modules and packaged.
++ etri.sdn.controller.app.simple.SimpleOFController.jar
+In this jar, only LearningMac module is present. You can switch the configuration by simply changing the etri.sdn.controller.app.basic.BasicOFController.run to true or false.  
