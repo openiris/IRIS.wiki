@@ -3,7 +3,7 @@ This is IRIS main documentation page. Further documentations are added per-reque
 ## User Guide 
 
 1. [Installation](https://github.com/bjlee72/IRIS/wiki/Installation)
-2. [Installation for Iris with Mongo DB](https://github.com/bjlee72/IRIS/wiki/Installation-MongoDB)
+2. [Installation new](https://github.com/bjlee72/IRIS/wiki/Installation-new)
 3. [Controller Programming Guide](https://github.com/bjlee72/IRIS/wiki/Controller-Programming-Guide)
 4. [Module Programming Guide](https://github.com/bjlee72/IRIS/wiki/Module-Programming-Guide)
 5. [REST API Programming Guide](https://github.com/bjlee72/IRIS/wiki/REST-API-Programming-Guide)
