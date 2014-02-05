@@ -76,8 +76,15 @@ The storage-ip is the IP address of a host that runs MongoDB, and the storage-po
 
 ** IRIS-L2SW Installation 
 
-The IRIS-L2SW package provides minimal modules for Ethernet Layer connectivity. 
+The IRIS-L2SW package provides minimal modules for Ethernet Layer connectivity. This is very useful for L2 level bench mark testing such as CBench test.
+
 + etri.sdn.controller.app.basic.BasicOFController.jar
-In this jar, LearningMac module, and basic UI modules and packaged.
+In this jar, LearningMac module, and basic UI modules are packaged.
 + etri.sdn.controller.app.simple.SimpleOFController.jar
-In this jar, only LearningMac module is present. You can switch the configuration by simply changing the etri.sdn.controller.app.basic.BasicOFController.run to true or false.  
+In this jar, only LearningMac module is present.
+
+You can switch the configuration by simply changing the true or false property.  
+#+BEGIN_EXAMPLE
+etri.sdn.controller.app.simple.SimpleOFController.run = true
+etri.sdn.controller.app.basic.BasicOFController.run = false
+#+END_EXAMPLE
