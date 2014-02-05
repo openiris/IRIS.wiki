@@ -1,4 +1,4 @@
-This document explains how to install IRIS standard 1.0.0 on top of your server, desktop, notebook, etc. 
+This document explains how to install IRIS standard 1.0.0 on top of your server, desktop, notebook, etc. We refer to IRIS standard package unless otherwise noted.
 
 ** Prerequisite
 
@@ -79,7 +79,7 @@ The storage-ip is the IP address of a host that runs MongoDB, and the storage-po
 The IRIS-L2SW package provides minimal modules for Ethernet Layer connectivity. This is very useful for L2 level bench mark testing such as CBench test.
 
 + etri.sdn.controller.app.basic.BasicOFController.jar
-In this jar, LearningMac module, and basic UI modules are packaged.
+In this jar, LearningMac module, and some basic UI modules are packaged.
 + etri.sdn.controller.app.simple.SimpleOFController.jar
 In this jar, only LearningMac module is present.
 
