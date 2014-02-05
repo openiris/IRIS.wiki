@@ -3,12 +3,13 @@ This is IRIS main documentation page. Further documentations are added per-reque
 ## User Guide 
 
 1. [Installation](https://github.com/bjlee72/IRIS/wiki/Installation)
-2. [Controller Programming Guide](https://github.com/bjlee72/IRIS/wiki/Controller-Programming-Guide)
-3. [Module Programming Guide](https://github.com/bjlee72/IRIS/wiki/Module-Programming-Guide)
-4. [REST API Programming Guide](https://github.com/bjlee72/IRIS/wiki/REST-API-Programming-Guide)
-5. [MongoDB Programming Guide](https://github.com/bjlee72/IRIS/wiki/MongoDB-Programming-Guide)
-6. [IRIS UI](https://github.com/bjlee72/IRIS/wiki/IRIS-UI)
-7. [IRIS UI Programming](https://github.com/bjlee72/IRIS/wiki/IRIS-UI-Programming)
+2. [Installation for Iris with Mongo DB](https://github.com/bjlee72/IRIS/wiki/Installation-MongoDB)
+3. [Controller Programming Guide](https://github.com/bjlee72/IRIS/wiki/Controller-Programming-Guide)
+4. [Module Programming Guide](https://github.com/bjlee72/IRIS/wiki/Module-Programming-Guide)
+5. [REST API Programming Guide](https://github.com/bjlee72/IRIS/wiki/REST-API-Programming-Guide)
+6. [MongoDB Programming Guide](https://github.com/bjlee72/IRIS/wiki/MongoDB-Programming-Guide)
+7. [IRIS UI](https://github.com/bjlee72/IRIS/wiki/IRIS-UI)
+8. [IRIS UI Programming](https://github.com/bjlee72/IRIS/wiki/IRIS-UI-Programming)
 
 ## Porting Guide
 
