@@ -1,4 +1,4 @@
-This document explains how to install [[http://bjlee72.github.io/IRIS/releases/Iris-standard-1.0.0.tar.gz][IRIS standard 1.0.0]] on top of your server, desktop, notebook, etc. We refer to IRIS standard package unless otherwise noted.
+This document explains how to install [[http://bjlee72.github.io/IRIS/releases/Iris-standard-1.0.0.tar.gz][IRIS standard 1.0.0]] on top of your server, desktop, notebook, etc. We refer to IRIS standard package unless otherwise noted. (In the standard package, there's no DB support. Thus, modules that requires DB such as firewall is not included.)
 
 ** Prerequisite
 
