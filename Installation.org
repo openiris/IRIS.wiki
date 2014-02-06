@@ -53,9 +53,9 @@ etri.sdn.controller.app.simple.SimpleOFController.run = true
 *NOTE*:
 If you want to rebuild the Torpedo.jar for some reason, just export the *Torpedo/src* directory as Runnable jar file as *Torpedo/Torpedo.jar*. When you create the runnable jar, please check the option to package all the required libraries into the jar file. 
 
-** IRIS-DB Installation 
+** IRIS-NoSQL Installation 
 
-The [[http://bjlee72.github.io/IRIS/releases/Iris-db-1.0.0.tar.gz][IRIS-DB 1.0.0]] package provides a MongoDB connection module (currently we tested with MongoDB 2.0.4, but it should work with other versions also) and a firewall application on top of Iris standard. This means IRIS-DB requires additional configurations to make it work. You should install [[http://www.mongodb.org/][MongoDB]]. We do not cover the detail of the MongoDB installation.
+The [[http://bjlee72.github.io/IRIS/releases/Iris-db-1.0.0.tar.gz][IRIS version 1.0.0 - NoSQL]] package provides a MongoDB connection module (currently we tested with MongoDB 2.0.4, but it should work with other versions also) and a firewall application on top of Iris standard. This means IRIS 1.0.0 - NoSQL requires additional configurations to make it work. You should install [[http://www.mongodb.org/][MongoDB]]. We do not cover the detail of the MongoDB installation.
 You will have three additional properties related to storage when you download IRIS-DB package. 
 
 
@@ -66,10 +66,10 @@ storage-port = YYYY
 storage-default-db = mydb
 etri.sdn.controller.app.simple.SimpleOFController.instance-num = 6
 etri.sdn.controller.app.simple.SimpleOFController.role = MASTER
-etri.sdn.controller.app.simple.SimpleOFController.run = true
+etri.sdn.controller.app.simple.SimpleOFController.run = false
 etri.sdn.controller.app.basic.BasicOFController.instance-num = 6
 etri.sdn.controller.app.basic.BasicOFController.role = MASTER
-etri.sdn.controller.app.basic.BasicOFController.run = false
+etri.sdn.controller.app.basic.BasicOFController.run = true
 #+END_EXAMPLE
 
 + storage-ip = X.X.X.X
