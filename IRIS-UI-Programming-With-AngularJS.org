@@ -2,7 +2,7 @@ IRIS UI was originally crafted using JavaScript code written from scratch. Thus,
 
 ** Files
 
-The *web/index.html* file is simply an AngularJS template. Each part of the template is associated with a AngularJS controller. All the controllers are defined within the *web/controllers* directory as *.js files. Contrary to the older version of Periscope, this version does not have *model* directory. 
+The *web/index.html* file is simply an AngularJS template. Each part of the template is associated with a AngularJS controller. All the controllers are defined within the *web/controllers* directory as .js files. Contrary to the older version of Periscope, this version does not have *model* directory. 
 
 ** index.html
 
@@ -22,7 +22,7 @@ The *web/index.html* file is simply an AngularJS template. Each part of the temp
 </div>
 #+END_EXAMPLE
 
-The above part of index.html defines *tabs* located at the upper-right corder of periscope window.
+The above part of index.html defines *tabs* located at the upper-right corner of periscope window.
 
 *** Sections (a.k.a AngularJS template)
 
@@ -41,11 +41,13 @@ The above part of index.html defines *tabs* located at the upper-right corder of
 
 Above <div> defines a section. The classes assigned to this section ("home controller_statistics") represents that this <div> belongs to 'home' tab (a section can belong to multiple tabs - in that case, you just list the names of the tab like 'home switches') and the name of the section: in this case, 'controller_statistics'. 
 
+As you can easily identify, this section is associated with an AngularJS controller 'CntlControllerStatus'. By attaching a controller to a part of HTML document using 'ng-controller' directive, it becomes automatically a template that is able to render the controller's data. The data is delivered by a 'scope' object associated with the controller. (I know that this explanation is overly simplified. But, as you know, this document is but for IRIS, not for AngularJS.) 
+
 In the template, you can find AngularJS markups which begin with '{{' and end with '}}'. The data within the markups represents data within the scope associated with the controller. Thus, 'stat.host' is actually '$scope.stat.host'
 
 ***
 
-As you can easily identify, this section is associated with an AngularJS controller 'CntlControllerStatus'. By attaching a controller to a part of HTML document using 'ng-controller' directive, it becomes automatically a template that is able to render the controller's data. The data is delivered by a 'scope' object associated with the controller. (I know that this explanation is overly simplified. But, as you know, this document is but for IRIS, not for AngularJS.)  
+ 
 
 If you can understand the template, I'm sure that you can also understand the controller internals. Instead of covering all the AngularJS-specific details in this page, I personally recommend you to read the AngularJS documents. As Periscope is written using only the basic features of AngularJS, I strongly believe that you don't suffer from any difficulties in understanding the details.
 
