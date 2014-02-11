@@ -1,0 +1,8 @@
+IRIS UI was originally crafted using JavaScript code written from scratch. Thus, it was quite difficult to be updated by 3rd party programmers. To solve this problem, IRIS 1.3.2 is now shipped with AngularJS-driven Periscope (UI), which is more pleasant to manage and tweak to your needs. 
+
+*** Structure
+
+The *web/index.html* file is simply an AngularJS template. Each part of the template is associated with a AngularJS controller. All the controllers are defined within the *web/controllers* directory as *.js files. 
+
+If you can understand the template, I'm sure that you can also understand the controller internals. Instead of covering all the AngularJS-specific details in this page, I personally recommend you to read the AngularJS documents. As Periscope is written using only the basic features of AngularJS, I strongly believe that you don't suffer from any difficulties in understanding the details.
+
