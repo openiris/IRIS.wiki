@@ -45,9 +45,45 @@ As you can easily identify, this section is associated with an AngularJS control
 
 In the template, you can find AngularJS markups which begin with '{{' and end with '}}'. The data within the markups represents data within the scope associated with the controller. Thus, 'stat.host' is actually '$scope.stat.host'
 
-***
+** Controller
 
- 
+#+BEGIN_EXAMPLE
+irisApp.controller('CntlControllerStatus', 
+	['$scope', '$http', '$timeout',
+	 function($scope, $http, $timeout) {
+		$scope.getData = function() {
+			$http.get('/wm/core/health/json')
+			.success(function(data) {
+				$scope.stat = data;
+			})
+			.error(function(){
+				$scope.stat = {
+					'host':'unknown',
+					'ofport':'0',
+					'healthy':'false',
+					'uptime':'0',
+					'free':'0',
+					'total':'0',
+					'moduleText':'Not available'
+				};
+			});
+		};
 
-If you can understand the template, I'm sure that you can also understand the controller internals. Instead of covering all the AngularJS-specific details in this page, I personally recommend you to read the AngularJS documents. As Periscope is written using only the basic features of AngularJS, I strongly believe that you don't suffer from any difficulties in understanding the details.
+		$scope.intervalFunction = function() {
+			$timeout(function(){
+				$scope.getData();
+				$scope.intervalFunction();
+			}, 3000);
+		};
 
+		$scope.getData();
+		$scope.intervalFunction();
+	}]
+);
+#+END_EXAMPLE
+
+Above is the definition of 'CntlControllerStatus' controller. At the first a few lines, you can see symbols like $scope, $timeout, $http. Those names starts with $ are conventionally AngularJS services. The services are passed to your controller initialization function (3rd line) as arguments. The most important service instance is '$scope' as you might already know. 
+
+In the controller initialization function, you should define controller methods, and call some of them if needed. In the above example, we have defined two methods and attached them to $scope, to make the methods possible to be called by client that uses the controller (i.e. index.html). And finally, we have invoked two method at the end of the initialization function. Thus, the controller periodically retrieves some data using REST API call, and saves the data into $scope.state as an object. 
+
+When the *model* (I mean, $scope.state) is updated, the updated model is automatically rendered in the *view* (I mean, the template associated with the conroller 'CntlControllerStatus'). The beauty of AngularJS is that the model-view synchronization is done automatically, behind the scene. 
