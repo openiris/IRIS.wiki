@@ -9,7 +9,7 @@ This is IRIS main documentation page. Further documentations are added per-reque
 5. [MongoDB Programming Guide](https://github.com/bjlee72/IRIS/wiki/MongoDB-Programming-Guide)
 6. [IRIS UI](https://github.com/bjlee72/IRIS/wiki/IRIS-UI)
 7. [IRIS UI Programming (deprecated)](https://github.com/bjlee72/IRIS/wiki/IRIS-UI-Programming)
-8. [IRIS UI Programming (Since release 1.3.2)](https://github.com/bjlee72/IRIS/wiki/IRIS-UI-Programming-With-AngularJS)
+8. [IRIS UI Programming (Since release 1.3.2-2)](https://github.com/bjlee72/IRIS/wiki/IRIS-UI-Programming-With-AngularJS)
 
 ## Porting Guide
 
