@@ -132,7 +132,7 @@ To facilitate such manipulation, as you can see from the above example, IRIS pro
 
 *** 6. Builder
 
-To mitigate the difference between *OFMatch* (1.0.0) and *OFMatchOxm* (1.3.2), we follows the well-known builder  pattern. That means if you want to create OFMatch or OFMatchOxm objects, you should follow below patterns.
+To mitigate the difference between *OFMatch* (1.0.0) and *OFMatchOxm* (1.3.2), we follow the well-known builder  pattern. That means if you want to create OFMatch or OFMatchOxm objects, you should follow below patterns.
 
 #+BEGIN_EXAMPLE
 OFMatch.Builder builder = OFMessageFactory.createMatchBuilder(sw.getVersion());
