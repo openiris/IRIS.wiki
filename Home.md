@@ -10,6 +10,8 @@ This is IRIS main documentation page. Further documentations are added per-reque
 6. [IRIS UI](https://github.com/bjlee72/IRIS/wiki/IRIS-UI)
     1. [IRIS UI Programming (deprecated)](https://github.com/bjlee72/IRIS/wiki/IRIS-UI-Programming)
     2. [IRIS UI Programming (Since release 1.3.2-2)](https://github.com/bjlee72/IRIS/wiki/IRIS-UI-Programming-With-AngularJS)
+7. FAQ
+    1. [Why device manager save devices which have no attachment points?](http://github.com/bjlee72/IRIS/wiki/Why-Device-Manager-has-devices-which-have-no-attachment-points)
 
 ## Porting Guide
 
