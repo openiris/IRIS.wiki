@@ -1,0 +1,57 @@
+The devices with no attachment points are actually switches. As device manager manages host information only, this is apparently a bug originated from Floodlight 0.90 version. This bug is fixed now (master branch). However, if you are using the old version of IRIS, please do the following.
+
+In the device.java, add the following method:
+#+BEGIN_EXAMPLE
+public static Device allocateDevice(Long deviceKey, Entity entity, IEntityClass entityClass) {
+	List<AttachmentPoint> aps = new LinkedList<AttachmentPoint>();
+	if (entity.getSwitchDPID() != null && entity.getSwitchPort() != null){
+		long sw = entity.getSwitchDPID();
+		short port = entity.getSwitchPort().shortValue();
+		if (Devices.getInstance().isValidAttachmentPoint(sw, port)) {
+			AttachmentPoint ap = 
+				new AttachmentPoint(sw, port, entity.getLastSeenTimestamp().getTime());
+			aps.add(ap);
+		}
+	}
+	if ( aps.isEmpty() ) {
+		return null;
+	}
+		
+	Device ret = new Device(deviceKey, entity, entityClass, aps);
+	return ret;
+}
+#+END_EXAMPLE
+
+And change the *Devices.allocateDevice()* method as follows:
+#+BEGIN_EXAMPLE
+public static Device allocateDevice(Long deviceKey, Entity entity, IEntityClass entityClass) {
+	return Device.allocateDevice(deviceKey, entity, entityClass);
+}
+#+END_EXAMPLE
+
+And check the *devices.java* around 447 lines to make the following null check:
+#+BEGIN_EXAMPLE
+device = Devices.allocateDevice(deviceId, entity, entityClass);
+if ( device == null ) {
+	// this device is not a target to learn.
+	return null;
+}
+#+END_EXAMPLE
+
+And finally, fix *Devices.updateAttachmentPoints()* method as follows:
+#+BEGIN_EXAMPLE
+public void updateAttachmentPoints() {
+	Iterator<Device> diter = deviceIdToDeviceMap.values().iterator();
+	while (diter.hasNext()) {
+		Device d = diter.next();
+		if (d.updateAttachmentPoint()) {
+			sendDeviceMovedNotification(d);
+		}
+		if (d.getAttachmentPoints().length == 0) {
+			diter.remove();
+		}
+	}
+}
+#+END_EXAMPLE
+
+This might solve all the device-related problems. 
