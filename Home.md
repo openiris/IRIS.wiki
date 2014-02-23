@@ -12,6 +12,8 @@ This is IRIS main documentation page. Further documentations are added per-reque
     2. [IRIS UI Programming (Since release 1.3.2-2)](https://github.com/bjlee72/IRIS/wiki/IRIS-UI-Programming-With-AngularJS)
 7. FAQ
     1. [Why device manager save devices which have no attachment points?](http://github.com/bjlee72/IRIS/wiki/Why-Device-Manager-has-devices-which-have-no-attachment-points)
+    2. [Firewall module drops every new flow since a flow is dropped by a firewall rule]
+(http://github.com/bjlee72/IRIS/wiki/Firewall-module-drops-every-new-flow-since-a-flow-is-dropped-by-a-firewall-rule)
 
 ## Porting Guide
 
