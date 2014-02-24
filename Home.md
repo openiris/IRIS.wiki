@@ -1,4 +1,4 @@
-This is IRIS main documentation page. Further documentations are added per-request basis. API javadoc will be included within the source distribution. It is also linked in the [OpenIRIS website](http://openiris.etri.re.kr/)
+This is IRIS main documentation page. Further documentations are added per-request basis. API javadoc will be included within the source distribution. It is also linked in the [OpenIRIS website](http://openiris.etri.re.kr/).
 
 ## User Guide 
 
