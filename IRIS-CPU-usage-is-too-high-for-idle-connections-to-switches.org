@@ -1,3 +1,6 @@
-This symptom cased by bugs within *ClientChannelWatcher* and *Connection* classes. The bugs are now fixed in *cpu* branch, and *merged into master branch 26/Feb/2014*. 
+This symptom cased by bugs within *ClientChannelWatcher* and *Connection* classes. The bugs are now fixed in *cpu* branch, and *merged into master branch 26/Feb/2014*. This fix does not impact on IRIS performance.
 
 Sorry for inconveniences. Please pull down the latest master source codes. If you want to, you can just download *ClientChannelWatcher* and *Connection* class Java files and replace the original files. As those files are independent from Openflow versions, you will have no problem after the replacement. 
+
+26/Feb/2014
+Byungjoon Lee
