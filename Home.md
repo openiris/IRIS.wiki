@@ -14,6 +14,7 @@ This is IRIS main documentation page. Further documentations are added per-reque
     1. [Why device manager save devices which have no attachment points?](http://github.com/bjlee72/IRIS/wiki/Why-Device-Manager-has-devices-which-have-no-attachment-points)
     2. [Firewall module drops every new flow since a flow is dropped by a firewall rule]
 (http://github.com/bjlee72/IRIS/wiki/Firewall-module-drops-every-new-flow-since-a-flow-is-dropped-by-a-firewall-rule)
+    3. [Why IRIS CPU usage is high for idle connections to switches?](http://github.com/bjlee72/IRIS/wiki/IRIS-CPU-usage-is-too-high-for-idle-connections-to-switches)
 
 ## Porting Guide
 
