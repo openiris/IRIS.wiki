@@ -3,16 +3,16 @@ This is IRIS main documentation page. Further documentations are added per-reque
 ## User Guide 
 
 1. Getting Started
-    1. Download ( ko | [en](https://github.com/bjlee72/IRIS/wiki/Download-(english)) )
-    1. Installation ( ko | [en](https://github.com/bjlee72/IRIS/wiki/Installation-en) | [deprecated](https://github.com/bjlee72/IRIS/wiki/Installation) )
+    1. Download ( ko | [en](https://github.com/bjlee72/IRIS/wiki/Download-(English)) )
+    1. Installation ( ko | [en](https://github.com/bjlee72/IRIS/wiki/Installation-(English)) | [deprecated](https://github.com/bjlee72/IRIS/wiki/Installation) )
     1. Tutorial 
-        1. Creating network topology with mininet ( ko | [en](https://github.com/bjlee72/IRIS/wiki/Tutorial-101-mininet) )
-        2. Basic Openflow-based network failover ( ko | [en](https://github.com/bjlee72/IRIS/wiki/Tutorial-101-network-failover) ) 
+        1. Creating network topology with mininet ( ko | [en](https://github.com/bjlee72/IRIS/wiki/Tutorial-101-mininet-(English)) )
+        2. Basic Openflow-based network failover ( ko | [en](https://github.com/bjlee72/IRIS/wiki/Tutorial-101-network-failover-(English)) ) 
 
 2. Programming Guide
-    2. Controller Programming Guide ( ko | [en](https://github.com/bjlee72/IRIS/wiki/Controller-Programming-Guide-en) | [deprecated](https://github.com/bjlee72/IRIS/wiki/Controller-Programming-Guide) )
-    3. Module Programming Guide ( ko | [en](https://github.com/bjlee72/IRIS/wiki/Module-Programming-Guide-en) | [deprecated](https://github.com/bjlee72/IRIS/wiki/Module-Programming-Guide) )
-    4. REST API Programming Guide ( ko | [en](https://github.com/bjlee72/IRIS/wiki/REST-API-Programming-Guide-en) | [deprecated](https://github.com/bjlee72/IRIS/wiki/REST-API-Programming-Guide) )
+    2. Controller Programming Guide ( ko | [en](https://github.com/bjlee72/IRIS/wiki/Controller-Programming-Guide-(English)) | [deprecated](https://github.com/bjlee72/IRIS/wiki/Controller-Programming-Guide) )
+    3. Module Programming Guide ( ko | [en](https://github.com/bjlee72/IRIS/wiki/Module-Programming-Guide-(English)) | [deprecated](https://github.com/bjlee72/IRIS/wiki/Module-Programming-Guide) )
+    4. REST API Programming Guide ( ko | [en](https://github.com/bjlee72/IRIS/wiki/REST-API-Programming-Guide-(English)) | [deprecated](https://github.com/bjlee72/IRIS/wiki/REST-API-Programming-Guide) )
     5. MongoDB Programming Guide ( ko | [en](https://github.com/bjlee72/IRIS/wiki/MongoDB-Programming-Guide) )
 
 6. [IRIS UI](https://github.com/bjlee72/IRIS/wiki/IRIS-UI)
