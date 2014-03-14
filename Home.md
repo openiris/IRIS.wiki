@@ -2,7 +2,9 @@ This is IRIS main documentation page. Further documentations are added per-reque
 
 ## User Guide 
 
-1. [Installation (1.0.0 releases)](https://github.com/bjlee72/IRIS/wiki/Installation)
+1. Getting Started
+    1. [Download](https://github.com/bjlee72/wiki/Downlaod)
+    1. [Installation (1.0.0 releases)](https://github.com/bjlee72/IRIS/wiki/Installation)
 2. [Controller Programming Guide](https://github.com/bjlee72/IRIS/wiki/Controller-Programming-Guide)
 3. [Module Programming Guide](https://github.com/bjlee72/IRIS/wiki/Module-Programming-Guide)
 4. [REST API Programming Guide](https://github.com/bjlee72/IRIS/wiki/REST-API-Programming-Guide)
