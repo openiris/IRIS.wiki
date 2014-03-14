@@ -3,7 +3,7 @@ This is IRIS main documentation page. Further documentations are added per-reque
 ## User Guide 
 
 1. Getting Started
-    1. Download ( ko | [en](https://github.com/bjlee72/IRIS/wiki/Download-en) )
+    1. Download ( ko | [en](https://github.com/bjlee72/IRIS/wiki/Download-(english)) )
     1. Installation ( ko | [en](https://github.com/bjlee72/IRIS/wiki/Installation-en) | [deprecated](https://github.com/bjlee72/IRIS/wiki/Installation) )
     1. Tutorial 
         1. Creating network topology with mininet ( ko | [en](https://github.com/bjlee72/IRIS/wiki/Tutorial-101-mininet) )
