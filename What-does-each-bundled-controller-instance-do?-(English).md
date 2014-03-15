@@ -1,8 +1,8 @@
 There are three bundled controller instances in OpenIRIS package. 
 
-1. Benchmarking.jar
-2. SimpleOFController.jar
-3. BasicOFController.jar
+1. **Benchmarking**.jar
+2. **SimpleOFController**.jar
+3. **BasicOFController**.jar
 
 A controller instance is a group of OpenIRIS modules. By modifying `torpedo.properties`, you can choose which one to run. 
 
