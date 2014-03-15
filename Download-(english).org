@@ -1,1 +1,23 @@
-##TBD
+To download OpenIRIS, we strongly suggest to use git. It allows you to navigate very easily between different versions of OpenIRIS. 
+
+*** Download OpenIRIS using Git
+
+Of course you first need to install Git on your desktop. Just ask Google how to install it. After that, you can easily download OpenIRIS in your local directory. Whatever it is, just go to the directory and enter the following command:
+
+#+BEGIN_EXAMPLE
+git clone https://github.com/bjlee72/IRIS.git
+#+END_EXAMPLE
+
+After that, you can see all the jars and sources are downloaded in your desktop. Also you can see various branches of OpenIRIS project using the following command:
+
+#+BEGIN_EXAMPLE
+git branch
+#+END_EXAMPLE
+
+If you can see the 'loxigen' branch, then it means the branch is not yet merged into 'master' branch. Of course it is your choice to use Loxigen branch or not, but Loxigen will be further used as part of the OpenIRIS Openflow API, just try to feel more comfortable to use 'loxigen' branch instead of the master branch.
+
+#+BEGIN_EXAMPLE
+git checkout loxigen
+#+END_EXAMPLE
+
+By the above command, you are in the 'loxigen' branch now, and that's end of the total download process.
