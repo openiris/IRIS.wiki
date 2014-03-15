@@ -22,6 +22,9 @@ After the planned merge of 'loxigen' branch into 'master' (in the very near futu
 6. [IRIS UI](https://github.com/bjlee72/IRIS/wiki/IRIS-UI)
     1. IRIS UI Programming ( ko | [en](https://github.com/bjlee72/IRIS/wiki/IRIS-UI-Programming-With-AngularJS) | [deprecated](https://github.com/bjlee72/IRIS/wiki/IRIS-UI-Programming) )
 
+7. FAQ (BRAND NEW!)
+    1. [What does each bundled controller instances do?](http://github.com/bjlee72/IRIS/wiki/What-does-each-bundled-controller-instances-do-(English))
+
 7. FAQ (~25/Feb/2014)
     1. [Why device manager save devices which have no attachment points?](http://github.com/bjlee72/IRIS/wiki/Why-Device-Manager-has-devices-which-have-no-attachment-points)
     2. [Firewall module drops every new flow since a flow is dropped by a firewall rule]
