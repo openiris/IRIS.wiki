@@ -2,9 +2,11 @@ This is IRIS main documentation page. Further documentations are added per-reque
 
 ## Documentation
 
-Since the first release of the OpenIRIS, there have been couple of big changes. First one is the Xen-based Openflow 1.3.2 support (Xen is the home-made Openflow stack generator), Second one is the introduction of AngularJS to Periscope (Periscope is the Web-based UI of OpenIRIS), and Third one is the introduction of Loxigen as a replacement of Xen (Loxigen-based OpenIRIS is currently in 'loxigen' branch). 
+Since the first release of the OpenIRIS, there have been couple of big changes. First one is the Xen-based Openflow 1.3.2 support (Xen is the home-made Openflow stack generator), Second one is the introduction of AngularJS to Periscope (Periscope is the Web-based UI of OpenIRIS), and Third one is the introduction of **Loxigen as a replacement of Xen** (Loxigen-based OpenIRIS is currently in 'loxigen' branch). 
 
-After the planned merge of 'loxigen' branch into 'master' (in the very near future), we think we will no longer support Xen-based 1.3.2 protocol stack. So, the documentation is organized as follows: 'ko' is for Korean readers, 'en' is for English readers. Both documents represent the current status of the `loxigen` branch. The third one is 'deprecated', which is for the Xen-based OpenIRIS (`master` branch).
+After the planned merge of 'loxigen' branch into 'master' (in the very near future), we think we will no longer support Xen-based 1.3.2 protocol stack. **Xen will be used only in commercial releases of IRIS.**
+
+So, the documentation is organized as follows: 'ko' is for Korean readers, 'en' is for English readers. Both documents represent the current status of the `loxigen` branch. The third one is 'deprecated', which is for the Xen-based OpenIRIS (`master` branch).
 
 1. **Getting Started**
     1. Download ( ko | [en](https://github.com/bjlee72/IRIS/wiki/Download-(English)) )
@@ -12,6 +14,7 @@ After the planned merge of 'loxigen' branch into 'master' (in the very near futu
     1. Tutorial 
         1. Creating network topology with mininet ( ko | [en](https://github.com/bjlee72/IRIS/wiki/Tutorial-101-mininet-(English)) )
         2. Basic Openflow-based network failover ( ko | [en](https://github.com/bjlee72/IRIS/wiki/Tutorial-101-network-failover-(English)) ) 
+        3. Built-in Firewall usage ( ko | [en](https://github.com/bjlee72/IRIS/wiki/Tutorial-101-built-in-firewall-(English)) )
 
 
 2. **Programming Guide**
