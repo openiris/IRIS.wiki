@@ -8,7 +8,7 @@ Just see the [Release section of OpenIRIS project on GitHub](https://github.com/
 
 Since the first release of the OpenIRIS, there have been couple of big changes. First one is the Xen-based Openflow 1.3.2 support (Xen is the home-made Openflow stack generator), Second one is the introduction of AngularJS to Periscope (Periscope is the Web-based UI of OpenIRIS), and Third one is the introduction of **Loxigen as a replacement of Xen** (Loxigen-based OpenIRIS is currently in 'loxigen' branch). 
 
-After the planned merge of 'loxigen' branch into 'master' (in the very near future), we think we will no longer support Xen-based 1.3.2 protocol stack. **Xen will be used only in commercial releases of IRIS to provide better performance.**
+After the planned merge of 'loxigen' branch into 'master' (in the very near future), we think we will no longer support Xen-based 1.3.2 protocol stack. **Xen will be used only in commercial releases of IRIS to provide better performance.** It means the goal of OpenIRIS project is no longer to resolve performance issues.
 
 So, the documentation is organized as follows: 'ko' is for Korean readers, 'en' is for English readers. Both documents represent the current status of the `loxigen` branch. The third one is 'deprecated', which is for the Xen-based OpenIRIS (`master` branch).
 
