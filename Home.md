@@ -1,5 +1,9 @@
 This is IRIS main documentation page. Further documentations are added per-request basis. API javadoc will be included within the source distribution. It is also linked in the [OpenIRIS website](http://openiris.etri.re.kr/).
 
+## Releases
+
+Just see the (Release section of OpenIRIS project)[https://github.com/bjlee72/IRIS/releases]
+
 ## Documentation
 
 Since the first release of the OpenIRIS, there have been couple of big changes. First one is the Xen-based Openflow 1.3.2 support (Xen is the home-made Openflow stack generator), Second one is the introduction of AngularJS to Periscope (Periscope is the Web-based UI of OpenIRIS), and Third one is the introduction of **Loxigen as a replacement of Xen** (Loxigen-based OpenIRIS is currently in 'loxigen' branch). 
