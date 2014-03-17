@@ -35,3 +35,29 @@ h1 ping h3
 ```
 
 Then, you will see the Ping succeeds. They indicates the Firewall module successfully applied a set of flow rules to allow a set of network flows. 
+
+### List all Firewall rules
+
+You can list all Firewall rules by the following command.
+```
+http://127.0.0.1:8080/wm/firewall/rules/json
+```
+
+### Deleting Firewall rules
+
+You can remove a specific Firewall rule by the following command. You must specify the rule ID. You can check rule ID by listing all firewall rules. (See above)
+```
+curl -X DELETE -d ‘{“ruleid”:”1234567890”}' http://127.0.0.1:8080/wm/firewall/rules/json
+```
+
+To remove all rules at one, you can use the following command:
+```
+curl -X DELETE -d '' http://127.0.0.1:8080/wm/firewall/rules/json
+```
+
+### Disable Firewall module
+
+You can disable firewall with the following REST API call. 
+```
+curl http://127.0.0.1:8080/wm/firewall/module/disable/json
+```
