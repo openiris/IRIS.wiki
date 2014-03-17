@@ -9,6 +9,19 @@ After running OpenIRIS, let's create a linear network topology.
 sudo mn --controller=remote,127.0.0.1 --topo-linear,3
 ```
 
+This will create a network topology shown below:
+```
++---+        +----+       +----+       +----+      +----+
+|h1 |+------+|  s |+-----+|  s |+-----+|  s |+----+|h3  |
++---+        +----+       +----+       +----+      +----+
+                             +
+                             |
+                             +
+                          +----+
+                          | h2 |
+                          +----+
+```
+
 At this moment, `pingall` might succeed for each pair of hosts. After checking it, let's enable the firewall module by the following command.
 
 ### Enabling Firewall
