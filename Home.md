@@ -2,7 +2,7 @@ This is IRIS main documentation page. Further documentations are added per-reque
 
 ## Releases
 
-Just see the (Release section of OpenIRIS project)[https://github.com/bjlee72/IRIS/releases]
+Just see the [Release section of OpenIRIS project](https://github.com/bjlee72/IRIS/releases)
 
 ## Documentation
 
