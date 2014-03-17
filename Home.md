@@ -8,6 +8,8 @@ After the planned merge of 'loxigen' branch into 'master' (in the very near futu
 
 So, the documentation is organized as follows: 'ko' is for Korean readers, 'en' is for English readers. Both documents represent the current status of the `loxigen` branch. The third one is 'deprecated', which is for the Xen-based OpenIRIS (`master` branch).
 
+**We strongly recommend you to use `loxigen` branch from now on**. 
+
 1. **Getting Started**
     1. Download ( ko | [en](https://github.com/bjlee72/IRIS/wiki/Download-(English)) )
     1. Installation ( ko | [en](https://github.com/bjlee72/IRIS/wiki/Installation-(English)) | [deprecated](https://github.com/bjlee72/IRIS/wiki/Installation) )
