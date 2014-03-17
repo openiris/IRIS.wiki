@@ -16,7 +16,7 @@ You use this controller instance to check if there's no problem in your OpenIRIS
 
 ### BasicOFController
 
-As this instance uses `forwarding` module instead of `OFMLearningMac`, it can does packet forwarding on shortest paths whether there are cycles or not in the network topology. This controller instance is the most comprehensive and reliable bundle controller instance. So if there's no other reason, just use this one. 
+As this instance uses `forwarding` module instead of `OFMLearningMac`, it can does packet forwarding on shortest paths whether there are cycles or not in the network topology. This controller instance is the most comprehensive and reliable bundle controller instance. **So if there's no other reason, just use this one.**
 
 
 
