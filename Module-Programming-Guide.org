@@ -27,7 +27,7 @@ Following is a code from *OFMLearningMac.initialize()*.
 @Override
 protected void initialize() {
 	registerFilter(
-		OFType.PACKET_IN,
+		OFMessageType.PACKET_IN,
 		new OFMFilter() {
 			@Override
 			public boolean filter(OFMessage m) {
@@ -48,7 +48,7 @@ registerModule(ILinkDiscoveryService.class, this);
 
 // I will receive PACKET_IN messages selectively.
 registerFilter(
-	OFType.PACKET_IN, 
+	OFMessageType.PACKET_IN, 
 	new OFMFilter() {
 		@Override
 		public boolean filter(OFMessage m) {
@@ -68,7 +68,7 @@ registerFilter(
 	
 // I will receive all PORT_STATUS messages.
 registerFilter(
-	OFType.PORT_STATUS,
+	OFMessageType.PORT_STATUS,
 	new OFMFilter() {
 		@Override
 		public boolean filter(OFMessage m) {
