@@ -120,3 +120,49 @@ Result:
   ]
 }
 ```
+
+#### Retrieve Switch Features
+
+API: `/wm/core/switch/{switchid}/features/json`
+
+Result:
+```
+{
+  00:00:00:00:00:00:00:15: {
+    datapathId: "00:00:00:00:00:00:00:15",
+    actions: "[OUTPUT, SET_VLAN_VID, SET_VLAN_PCP, STRIP_VLAN, SET_DL_SRC, SET_DL_DST, SET_NW_SRC, SET_NW_DST,     
+               SET_NW_TOS, SET_TP_SRC, SET_TP_DST, ENQUEUE]",
+    buffers: 256,
+    capabilities: "[FLOW_STATS, TABLE_STATS, PORT_STATS, QUEUE_STATS, ARP_MATCH_IP]",
+    tables: 255,
+    type: "FEATURES_REPLY",
+    version: 0,
+    xid: 15374,
+    ports: [
+      {
+        portNumber: 3,
+        hardwareAddress: "a6:07:e7:4d:3f:06",
+        name: "hp2-eth3",
+        config: "[]",
+        state: "[STP_LISTEN]",
+        currentFeatures: "[PF_10GB_FD, PF_COPPER]",
+        advertisedFeatures: "[]",
+        supportedFeatures: "[]",
+        peerFeatures: "[]"
+      },
+      ...
+      {
+        portNumber: -2,
+        hardwareAddress: "5a:cf:af:ff:3d:40",
+        name: "hp2",
+        config: "[]",
+        state: "[PORT_DOWN]",
+        currentFeatures: "[LINK_DOWN, STP_LISTEN]",
+        advertisedFeatures: "[]",
+        supportedFeatures: "[]",
+        peerFeatures: "[]"
+      }
+    ]
+  }
+}
+```
