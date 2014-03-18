@@ -26,7 +26,7 @@ So, the documentation is organized as follows: 'ko' is for Korean readers, 'en' 
 2. **Programming Guide**
     2. Controller Programming Guide ( ko | [en](https://github.com/bjlee72/IRIS/wiki/Controller-Programming-Guide-(English)) | [deprecated](https://github.com/bjlee72/IRIS/wiki/Controller-Programming-Guide) )
     3. Module Programming Guide ( ko | [en](https://github.com/bjlee72/IRIS/wiki/Module-Programming-Guide-(English)) | [deprecated](https://github.com/bjlee72/IRIS/wiki/Module-Programming-Guide) )
-    4. REST API Programming Guide ( ko | [en](https://github.com/bjlee72/IRIS/wiki/REST-API-Programming-Guide-(English)) | [deprecated](https://github.com/bjlee72/IRIS/wiki/REST-API-Programming-Guide) )
+    4. REST API Programming Guide ( ko | [en](https://github.com/bjlee72/IRIS/wiki/REST-API-Programming-Guide) )
     5. MongoDB Programming Guide ( ko | [en](https://github.com/bjlee72/IRIS/wiki/MongoDB-Programming-Guide) )
     6. OpenIRIS REST API list ( ko | [en](https://github.com/bjlee72/IRIS/wiki/REST-API-List-(English)) )
 
