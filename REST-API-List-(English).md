@@ -59,3 +59,64 @@ Result:
 }
 ```
 
+#### Retrieve Switch Description
+
+API: `/wm/core/switch/{switchid}/desc/json`
+
+Result: 
+```
+{
+  00:00:00:00:00:00:00:15: [
+    {
+      datapathDescription: "None",
+      hardwareDescription: "Open vSwitch",
+      manufacturerDescription: "Nicira Networks, Inc.",
+      serialNumber: "None",
+      softwareDescription: "1.4.0+build0"
+    }
+  ]
+}
+```
+
+### Retrieve switch port list
+
+API: `/wm/core/switch/{switchid}/port/json`
+
+Result:
+```
+{
+  00:00:00:00:00:00:00:15: [
+    {
+      portNumber: 3,
+      transmitBytes: 80719,
+      receiveBytes: 95675,
+      transmitPackets: 1025,
+      receivePackets: 1164,
+      transmitDropped: 0,
+      receiveDropped: 2,
+      transmitErrors: 0,
+      receiveErrors: 0,
+      receiveFrameErrors: 0,
+      receiveOverErrors: 0,
+      receiveCrcErros: 0,
+      collisions: 0
+    },
+    ...
+    {
+      portNumber: 2,
+      transmitBytes: 188239,
+      receiveBytes: 185020,
+      transmitPackets: 2202,
+      receivePackets: 2127,
+      transmitDropped: 0,
+      receiveDropped: 2,
+      transmitErrors: 0,
+      receiveErrors: 0,
+      receiveFrameErrors: 0,
+      receiveOverErrors: 0,
+      receiveCrcErros: 0,
+      collisions: 0
+    }
+  ]
+}
+```
