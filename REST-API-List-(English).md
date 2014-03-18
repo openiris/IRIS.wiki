@@ -166,3 +166,74 @@ Result:
   }
 }
 ```
+
+### Flow record list in a specific switch
+
+API: `/wm/core/switch/{switchid}/flow/json`
+
+Result:
+```
+{
+  00:00:00:00:00:00:00:15: [
+    {
+      tableId: 0,
+      match: {
+        in_port: "2",
+        eth_src: "16:ab:82:62:a4:71",
+        eth_dst: "82:79:61:6f:5c:ad",
+        eth_type: "800",
+        ip_proto: "1",
+        ipv4_src: "10.0.0.1",
+        ipv4_dst: "10.0.0.2",
+        ip_dscp: "0"
+      },
+      durationSeconds: 1016,
+      durationNanoSeconds: 853000000,
+      priority: 10,
+      idleTimeout: 5,
+      hardTimeout: 0,
+      cookie: 9007199254740992,
+      packetCount: 1017,
+      byteCount: 99666,
+      actions: [
+        {
+          port: 1,
+          maxLen: 65535,
+          type: "OUTPUT",
+          version: "OF_10"
+        }
+      ]
+    },
+    {
+      tableId: 0,
+      match: {
+        in_port: "1",
+        eth_src: "82:79:61:6f:5c:ad",
+        eth_dst: "16:ab:82:62:a4:71",
+        eth_type: "800",
+        ip_proto: "1",
+        ipv4_src: "10.0.0.2",
+        ipv4_dst: "10.0.0.1",
+        ip_dscp: "0"
+      },
+      durationSeconds: 1016,
+      durationNanoSeconds: 852000000,
+      priority: 10,
+      idleTimeout: 5,
+      hardTimeout: 0,
+      cookie: 9007199254740992,
+      packetCount: 1016,
+      byteCount: 99568,
+      actions: [
+        {
+          port: 2,
+          maxLen: 65535,
+          type: "OUTPUT",
+          version: "OF_10"
+        }
+      ]
+    }
+  ]
+}
+```
+
