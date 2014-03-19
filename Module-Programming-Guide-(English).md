@@ -23,7 +23,7 @@ In initialize method, you normally do the following things:
 
 Following is a code from `OFMLearningMac.initialize()`.
 
-```
+```java
 @Override
 protected void initialize() {
 	registerFilter(
@@ -42,7 +42,7 @@ This call to the `registerFilter` makes `OFMLearningMac` module to receive all P
 
 Following code is from `OFMLinkDiscovery.initialize()`. 
 
-```
+```java
 ...
 registerModule(ILinkDiscoveryService.class, this);
 
@@ -83,7 +83,7 @@ In the `OFMLinkDiscovery` module, you can see an example usage of the `registerM
 
 ### handleMessage method
 
-```
+```java
 @Override
 public boolean handleMessage(Connection conn, MessageContext context, OFMessage msg, List<OFMessage> outgoing) {
 	return processPacketInMessage(conn, context, msg, outgoing);
@@ -119,7 +119,7 @@ In most cases, a module has central data structures that hold important informat
 
 Besides, You can also export the data using REST API using by overriding `OFModel` abstract method. Because the `OFMLearningMac` module does not implement `OFModel` related features, we'd like to give you an example of the `OFMLinkDiscovery` module instead.
 
-```
+```java
 // .. in OFMLinkDiscovery class ..
 @Override
 public void initialize() {
@@ -138,7 +138,7 @@ In `getModels()` method, you return the array of `OFModel` objects. In the above
 `Links` is a subclass of `OFModel`. The `Links` class is defined in `etri.sdn.controller.module.linkdiscovery.Links.java`. 
 In this class, you can find the following code. 
 
-```
+```java
 // ...
 private RESTApi[] apis = {
 	new RESTApi(
