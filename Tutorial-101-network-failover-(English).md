@@ -4,7 +4,7 @@ To do this tutorial, you need the custom topology that we've described in the pr
 
 ### First step
 
-First, run the OpenIRIS with `BasicOFController`. To run the `BasicOFController`, you might need to modify the `torpedo.properties` (maybe just one line). To test network failover, you should use the lastest `loxigen` branch. If you did not pull it down, please do it now. If all these chores are done, run the OpenIRIS. 
+First, run the OpenIRIS with `BasicOFController`. To run the `BasicOFController`, you might need to modify the `torpedo.properties` (maybe just one line). If all these chores are done, run the OpenIRIS. 
 
 And next, execute the Python program just like this:
 ```
