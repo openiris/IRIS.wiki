@@ -44,3 +44,8 @@ link hp1 hp2 up
 ```
 Then, all the switches and their flow records would be restored in their original states. 
 
+### Demo (Video) 
+
+Here we attach the link to the demonstration video (YouTube). In the demo, we use `nec1` and `nec2`, instead of `hp1` and `hp2`. 
+
+[Follow this link to video](http://youtu.be/hnZ_wAZipH8)
