@@ -48,4 +48,6 @@ Then, all the switches and their flow records would be restored in their origina
 
 Here we attach the link to the demonstration video (YouTube). This demo uses an environment where real HW switches are included. In the demo, we use `nec1` and `nec2`, instead of `hp1` and `hp2`. The `nec1` and `nec2` switches are NEC ProgrammableFlow switches. The other switches are all OVS switches.
 
+Demo scenario is just the same with the above.
+
 [Follow this link to video](http://youtu.be/hnZ_wAZipH8)
