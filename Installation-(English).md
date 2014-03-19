@@ -5,7 +5,7 @@ After that, you can check the installation is correctly done by following method
 1. Import the OpenIRIS into Eclipse as Java project, and run it. 
 1. `java -jar` Torpedo under the OpenIRIS root directory.
 
-If successfully executed, then you can see some console messages that the OpenIRIS is now up and running. But beware: there are multiple controller instances are included in the OpenIRIS packages. Just go to controllers/ directory and check there are three different controller instances: `Benchmarking.jar`, `BasicOFController.jar`, and `SimpleOFController.jar`. (About the controller instances and modules, see [Controller Programming Guide](https://github.com/bjlee72/IRIS/wiki/Controller-Programming-Guide-(English)).
+If successfully executed, then you can see some console messages that the OpenIRIS is now up and running. But beware: there are multiple controller instances are included in the OpenIRIS packages. Just go to controllers/ directory and check there are three different controller instances: `Benchmarking.jar`, `BasicOFController.jar`, and `SimpleOFController.jar`. (About the controller instances and modules, see [Controller Programming Guide](https://github.com/bjlee72/IRIS/wiki/Controller-Programming-Guide-(English))).
 
 One thing you should know is that you have to choose which controller instance you need to execute before you actually run OpenIRIS. Just see the `torpedo.properties` file. 
 
