@@ -117,9 +117,7 @@ API: `/wm/staticflowentry/json`
 
 #### add static flow entry
 
-Example for OF1.0: `curl -d '{"switch":"00:00:00:00:00:00:00:01","name":"s2","priority":"100","eth_type":"0x0800","ipv4_src":"10.0.0.2","ipv4_dst":"10.0.0.1","active":"true","actions":[{"output":"1"}]}' http://{controller}:8080/wm/staticflowentry/json`
-
-Example for OF1.3: `curl -d '{"switch":"00:00:00:00:00:00:00:01","name":"s2","priority":"101","eth_type":"0x0800","ipv4_src":"10.0.0.2","ipv4_dst":"10.0.0.1","active":"true","instructions":[{"apply_actions":[{"output":"1"}]}]}' http://{controller}:8080/wm/staticflowentry/json`
+Example: `curl -d '{"switch":"00:00:00:00:00:00:00:01","name":"s2","priority":"1001","eth_type":"0x0800","ipv4_dst":"10.0.0.2","active":"true","instructions":[{"apply_actions":[{"output":"1"}]}]}' http://{controller}:8080/wm/staticflowentry/json
 
 Result:
 ```
@@ -133,4 +131,13 @@ Example: `curl -X DELETE -d '{"name":"s1"}' http://{controller}:8080/wm/staticfl
 Result:
 ```
 {"result":"Entry deleted: s1"}
+```
+
+### reload static flow entries to switch
+
+API: `/wm/staticflowentry/reload/json`
+
+Result:
+```
+{"result":"All entries are reloaded to switches."}
 ```
