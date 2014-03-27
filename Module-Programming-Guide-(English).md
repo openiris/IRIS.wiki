@@ -16,7 +16,7 @@ Maybe the easiest way to learn about module programming is to see the implementa
 
 ### services method
 
-This method should return the collection of all services that a module implements. Let's see the example.
+This method should return the collection of all services that a module implements. Let's see the example from `OFMTopologyManager`. 
 ```java
 @Override
 protected Collection<Class<? extends IService>> services() {
@@ -26,13 +26,15 @@ protected Collection<Class<? extends IService>> services() {
 	return ret;
 }
 ```
+
+As `OFMTopologyManager` module implements `ITopologyService` and `IRoutingService` interfaces, it register itself as an implementer module of the interfaces. Because of this, other modules can find and use a module that implements the `ITopologyService` or `IRoutingService` interface by calling the `getModule(Class<? extends IService>)` method.
+
 ### initialize method
 
 In initialize method, you normally do the following things:
 
-1. call the `registerFilter` method that makes your module to receive specific types of messages.
-2. call the `registerModule` method that lets other modules to know that your module is implementing a specific service. 
-3. do other module-specific initialization
+1. call the `registerFilter` method that makes your module to receive specific types of messages. 
+2. do other module-specific initialization
 
 Following is a code from `OFMLearningMac.initialize()`.
 
@@ -57,7 +59,6 @@ Following code is from `OFMLinkDiscovery.initialize()`.
 
 ```java
 ...
-registerModule(ILinkDiscoveryService.class, this);
 
 // I will receive PACKET_IN messages selectively.
 registerFilter(
@@ -91,8 +92,6 @@ registerFilter(
 );
 ...
 ```
-
-In the `OFMLinkDiscovery` module, you can see an example usage of the `registerModule` method. As `OFMLinkDiscovery` module implements `ILinkDiscoveryService` interface, it register itself as an implementer module of the interface. Because of this, other modules can find and use a module that implements the `ILinkdiscoveryService` interface. 
 
 ### handleMessage method
 
