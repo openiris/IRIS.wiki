@@ -6,6 +6,7 @@ Maybe the easiest way to learn about module programming is to see the implementa
 
 1. IRIS module should be defined as a subclass of **OFModule**
 2. you should override following methods:
+ 0. **services**
  1. **initialize**
  2. **handleMessage**
  3. **handleHandshakedEvent**
@@ -13,6 +14,18 @@ Maybe the easiest way to learn about module programming is to see the implementa
  5. **getModels**
 3. Module name starts with **OFM**
 
+### services method
+
+This method should return the collection of all services that a module implements. Let's see the example.
+```java
+@Override
+protected Collection<Class<? extends IService>> services() {
+	List<Class<? extends IService>> ret = new LinkedList<Class<? extends IService>>();
+	ret.add(ITopologyService.class);
+	ret.add(IRoutingService.class);
+	return ret;
+}
+```
 ### initialize method
 
 In initialize method, you normally do the following things:
