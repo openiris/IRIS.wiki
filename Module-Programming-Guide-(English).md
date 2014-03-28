@@ -5,7 +5,7 @@ This document explains how to program a user-defined module. To make things easi
 Maybe the easiest way to learn about module programming is to see the implementation of `OFMLearningMac` module, which is the most simple IRIS module. As the code of this module has come from the Floodlight, many of its detail is the same. But you should remember following:
 
 1. IRIS module should be defined as a subclass of **OFModule**
-1. You should create all the member variables within the constructor. 
+1. You should create all the member variables and initialize them within the constructor. You should be careful because some of the variables are accessed by other modules before `initialize` is called. This is especially the case when your module implements some `IService` subtype and export the service through `services()` callback. 
 2. you should override following methods:
  0. **services**
  1. **initialize**
