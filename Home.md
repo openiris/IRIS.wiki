@@ -19,6 +19,7 @@ So, the documentation is organized as follows: 'ko' is for Korean readers, 'en' 
         1. Creating network topology with mininet ( ko | [en](https://github.com/bjlee72/IRIS/wiki/Tutorial-101-mininet-(English)) )
         2. Basic Openflow-based network failover ( ko | [en](https://github.com/bjlee72/IRIS/wiki/Tutorial-101-network-failover-(English)) ) 
         3. Built-in Firewall usage ( ko | [en](https://github.com/bjlee72/IRIS/wiki/Tutorial-101-built-in-firewall-(English)) )
+        4. Using StaticFlowEntryManager ( ko | [en](https://github.com/bjlee72/IRIS/wiki/Tutorial-101-using-staticflowentrymanager-(English)) )
 
 
 2. **Programming Guide**
