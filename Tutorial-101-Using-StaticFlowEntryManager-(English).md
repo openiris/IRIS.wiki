@@ -51,7 +51,7 @@ Even if you don't use OF1.3 (instruction field), action fields must be encapsula
 If the switch is OF1.0 switch, OFMStaticFlowEntryManager will set not OFInstruction but OFAction directly when it builds OFFlowMod.
 We think this can reduce the user's confusion of multi OF version.
 
-Following are the supported REST API list examples.
+Followings are the supported REST API list examples.
 
 #### Retrieve
 Retrieves all entries of static flow entries of every switch or particulat switch.
