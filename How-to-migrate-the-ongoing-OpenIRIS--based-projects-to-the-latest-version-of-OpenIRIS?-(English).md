@@ -1,4 +1,4 @@
-If you are already an OpenIRIS developer, you might be surprised by the pace that we announce the releases. This is partly because of our development strategy, in which we try to release more often with more new features and bug fixes. 
+If you are already an OpenIRIS developer, you might be surprised by the pace that we announce the new releases. This is partly because of our development strategy, in which we try to release more often with more new features and bug fixes. 
 
 Thus, to guide OpenIRIS developers to easily migrate their ongoing development projects to the newer releases of OpenIRIS. We strongly encourage you to use `git` to facilitate the overall migration process. 
 
