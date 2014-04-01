@@ -6,7 +6,7 @@ To use firewall, you must use `BasicOFController`. We will assume that the OpenI
 
 After running OpenIRIS, let's create a linear network topology.
 ```
-sudo mn --controller=remote,127.0.0.1 --topo-linear,3
+sudo mn --controller=remote,127.0.0.1 --topo=linear,3
 ```
 
 This will create a network topology shown below:
