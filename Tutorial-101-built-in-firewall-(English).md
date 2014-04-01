@@ -53,7 +53,7 @@ Then, you will see the Ping succeeds. They indicates the Firewall module success
 
 You can list all Firewall rules by the following command.
 ```
-http://127.0.0.1:8080/wm/firewall/rules/json
+curl http://127.0.0.1:8080/wm/firewall/rules/json
 ```
 
 ### Deleting Firewall rules
