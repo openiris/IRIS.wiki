@@ -37,6 +37,7 @@ So, the documentation is organized as follows: 'ko' is for Korean readers, 'en' 
 
 
 7. **FAQ (BRAND NEW!)**
+    1. [How to migrate the ongoing OpenIRIS-based projects to the latest version of OpenIRIS?](https://github.com/bjlee72/IRIS/wiki/How-to-migrate-the-ongoing-OpenIRIS--based-projects-to-the-latest-version-of-OpenIRIS%3F-(English))
     1. [What does each bundled controller instance do?](https://github.com/bjlee72/IRIS/wiki/What-does-each-bundled-controller-instance-do%3F-(English))
 
 
