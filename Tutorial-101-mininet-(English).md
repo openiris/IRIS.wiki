@@ -97,5 +97,5 @@ The  custom topology that the above program creates is as follows:
 
 ## How to create a custom network topology with multiple controllers?
 
-Just see the two examples: (here)[https://github.com/mininet/mininet/blob/master/examples/controllers2.py] and (here)[https://github.com/mininet/mininet/blob/master/examples/controllers.py].
+Just see the two examples: [here](https://github.com/mininet/mininet/blob/master/examples/controllers2.py) and [here](https://github.com/mininet/mininet/blob/master/examples/controllers.py).
 
