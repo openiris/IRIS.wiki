@@ -2,9 +2,8 @@
 
 1. [How to create a network topology with mininet](#how-to-create-a-network-topology-with-mininet)
 1. [How to create a custom network topology with mininet](#how-to-create-a-custom-network-topology-with-mininet)
-1. [How to create a custom network topology with multiple controllers](#mininet-custom-multiple-controllers)
+1. [How to create a custom network topology with multiple controllers](#how-to-create-a-custom-network-topology-with-multiple-controllers)
 
-<a name="mininet-topo"/>
 ## How to create a network topology with mininet
 
 When you execute mininet, you normally specify the topology with mininet parameters.
@@ -15,7 +14,6 @@ sudo mn --controller=remote,127.0.0.1 --topo=tree,4
 
 In the above example, the argument `topo` is used to create a tree topology, whose height is 4. Besides tree, you can specify `linear`, `minimal`, `reversed`, `single`. About the detail of each parameter, please consult the Mininet document.
 
-<a name="mininet-custom-topo"/>
 ## How to create a custom network topology with mininet 
 
 Normally, we use a Python program.
@@ -103,7 +101,6 @@ The  custom topology that the above program creates is as follows:
                                      +-----+          +------+
 ```
 
-<a name="mininet-custom-multiple-controllers"/>
 ## How to create a custom network topology with multiple controllers?
 
 Just see the two examples: [here](https://github.com/mininet/mininet/blob/master/examples/controllers2.py) and [here](https://github.com/mininet/mininet/blob/master/examples/controllers.py).
