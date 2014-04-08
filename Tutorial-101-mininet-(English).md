@@ -1,7 +1,6 @@
-
 ### Table of Content
 
-1. [How to create a network topology with mininet](#mininet-topo)
+1. [How to create a network topology with mininet](#how-to-create-a-network-topology-with-mininet)
 1. [How to create a custom network topology with mininet](#how-to-create-a-custom-network-topology-with-mininet)
 1. [How to create a custom network topology with multiple controllers](#mininet-custom-multiple-controllers)
 
