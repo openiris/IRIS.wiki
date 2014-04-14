@@ -16,6 +16,7 @@ So, the documentation is organized as follows: 'ko' is for Korean readers, 'en' 
     1. Download ( ko | [en](https://github.com/bjlee72/IRIS/wiki/Download-(English)) )
     1. Installation ( ko | [en](https://github.com/bjlee72/IRIS/wiki/Installation-(English)) | [deprecated](https://github.com/bjlee72/IRIS/wiki/Installation) )
     1. Tutorial 
+        0. Installing Mininet ( [ko](https://github.com/bjlee72/IRIS/wiki/Tutorial-101-Installing-Mininet-(Korean)) | en )
         1. Creating network topology with mininet ( ko | [en](https://github.com/bjlee72/IRIS/wiki/Tutorial-101-mininet-(English)) )
         2. Basic Openflow-based network failover ( ko | [en](https://github.com/bjlee72/IRIS/wiki/Tutorial-101-network-failover-(English)) ) 
         3. Built-in Firewall usage ( ko | [en](https://github.com/bjlee72/IRIS/wiki/Tutorial-101-built-in-firewall-(English)) )
