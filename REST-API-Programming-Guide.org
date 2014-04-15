@@ -1,4 +1,4 @@
-This document explains how to make a set of REST APIs that exports your module functionality to its users.
+This document explains how to make a set of REST APIs that exports your module functionality to its users. In other words, you use these techniques to implement REST server-side functionality. 
 
 As explained in the [[https://github.com/bjlee72/IRIS/wiki/Module-Programming-Guide][Module Programming Guide]], the key component that you should understand in our REST programming model is *OFModel*. 
 
