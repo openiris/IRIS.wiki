@@ -10,7 +10,7 @@ Since the first release of the OpenIRIS, there have been couple of big changes. 
 
 We think we will no longer support Xen-based 1.3.2 protocol stack in OpenIRIS.
 
-So, the documentation is organized as follows: 'ko' is for Korean readers, 'en' is for English readers. Both documents represent the current status of the `loxigen` branch. The third one is 'deprecated', which is for the **old** Xen-based OpenIRIS.
+So, the documentation is organized as follows: 'ko' is for Korean readers, 'en' is for English readers. Both documents represent the current status of the `master` branch. The third one is 'deprecated', which is for the **old** Xen-based OpenIRIS.
 
 1. **Getting Started**
     1. Download ( ko | [en](https://github.com/bjlee72/IRIS/wiki/Download-(English)) )
