@@ -107,7 +107,7 @@ Result:
 
 API: `/wm/firewall/module/set-subnet-mask/json`
 
-Example: `curl -X POST -d '"subnet-mask":"255.255.0.0"' http://{controller}:8080/wm/firewall/rules/json`
+Example: `curl -X POST -d '{"subnet-mask":"255.255.0.0"}' http://{controller}:8080/wm/firewall/rules/json`
 
 Result:
 ```
