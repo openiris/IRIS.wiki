@@ -94,13 +94,24 @@ Result:
 ]
 ```
 
-#### set subnet-mask
+#### get subnet-mask
 
-API: `/wm/firewall/module/subnet-mask/json`
+API: `/wm/firewall/module/get-subnet-mask/json`
 
 Result:
 ```
-255.255.255.0
+{"subnet-mask" : "255.255.255.0"}
+```
+
+#### set subnet-mask
+
+API: `/wm/firewall/module/set-subnet-mask/json`
+
+Example: `curl -X POST -d '"subnet-mask":"255.255.0.0"' http://{controller}:8080/wm/firewall/rules/json`
+
+Result:
+```
+{"status" : "success", "details" : "subnet-mask is set"}
 ```
 
 ### retrieve, insert and delete firewall rule
