@@ -9,37 +9,28 @@ API: `/wm/staticflowentry/list/all/json`
 Result:
 ```
 {
-	"drop":"{
-		switch=00:00:00:00:00:00:00:01,
-		name=drop,
-		priority=11,
-		active=true,
-		actions=[]
-	}",
-	"s3":"{
-		switch=00:00:00:00:00:00:00:01,
-		name=s3,
-		priority=100,
-		eth_type=0x0806,
-		ipv4_src=10.0.0.1,
-		ipv4_dst=10.0.0.2,
-		active=true,
-		actions=[
-			{output=2}
-		]
-	}",
-	"s4":"{
-		switch=00:00:00:00:00:00:00:01,
-		name=s4,
-		priority=100,
-		eth_type=0x0806,
-		ipv4_src=10.0.0.2,
-		ipv4_dst=10.0.0.1,
-		active=true,
-		actions=[
-			{output=1}
-		]
-	}"
+	"s1":{
+		"ipv4_src":"10.0.0.1",
+		"instructions":[
+			{
+				"apply_actions":[
+					{"output":"2"}
+				]
+			}
+		],
+		"priority":"101",
+		"name":"s1",
+		"ipv4_dst":"10.0.0.2",
+		"active":"true",
+		"switch":"00:00:00:00:00:00:00:01",
+		"eth_type":"0x0800"
+	},
+	"drop":{
+		"priority":"11",
+		"name":"drop",
+		"active":"true",
+		"switch":"00:00:00:00:00:00:00:01"
+	}
 }
 ```
 
@@ -50,44 +41,46 @@ API: `/wm/staticflowentry/list/{switch}/json`
 Result:
 ```
 {
-	"s1":"{
-		switch=00:00:00:00:00:00:00:01,
-		name=s1,
-		priority=101,
-		eth_type=0x0800,
-		ipv4_src=10.0.0.1,
-		ipv4_dst=10.0.0.2,
-		active=true,
-		instructions=[
+	"s1":{
+		"ipv4_src":"10.0.0.1",
+		"instructions":[
 			{
-				apply_actions=[
-					{output=2}
+				"apply_actions":[
+					{"output":"2"}
+				]
+			}
+		],
+		"priority":"101",
+		"name":"s1",
+		"ipv4_dst":"10.0.0.2",
+		"active":"true",
+		"switch":"00:00:00:00:00:00:00:01",
+		"eth_type":"0x0800"
+	},
+	"drop":{
+		"priority":"11",
+		"name":"drop",
+		"active":"true",
+		"switch":"00:00:00:00:00:00:00:01"
+	},
+	"s4":{
+		"switch":"00:00:00:00:00:00:00:01",
+		"name":"s4",
+		"priority":"1001",
+		"eth_type":"0x0806",
+		"arp_spa":"10.0.0.2",
+		"active":"true",
+		"instructions":[
+			{"apply_actions":
+				[
+					{"set_field":
+						{"arp_spa":"10.0.0.3"}
+					},
+					{"output":"1"}
 				]
 			}
 		]
-	}",
-	"drop":"{
-		switch=00:00:00:00:00:00:00:01,
-		name=drop,
-		priority=11,
-		active=true
-	}",
-	"s3":"{
-		switch=00:00:00:00:00:00:00:01,
-		name=s3,
-		priority=101,
-		eth_type=0x0806,
-		ipv4_src=10.0.0.1,
-		ipv4_dst=10.0.0.2,
-		active=true,
-		instructions=[
-			{
-				apply_actions=[
-					{output=2}
-				]
-			}
-		]
-	}"
+	}
 }
 ```
 
