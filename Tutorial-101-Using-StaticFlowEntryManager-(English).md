@@ -115,7 +115,7 @@ curl -d '{"switch":"00:00:00:00:00:00:00:01","name":"s3","priority":"101","eth_t
 curl -d '{"switch":"00:00:00:00:00:00:00:01","name":"s4","priority":"101","eth_type":"0x0806","arp_spa":"10.0.0.2","arp_tpa":"10.0.0.1","active":"true","instructions":[{"apply_actions":[{"output":"1"}]}]}' http://{controller_ip}:8080/wm/staticflowentry/json
 ```
 
-If you use OF1.0 switches, you have to use the following rules. It is because OF1.0 does not support the fields of 'arp_spa' and 'arp_tpa'.
+If you use OF1.0 switches, you can also use the following rules. 
 
 ```
 curl -d '{"switch":"00:00:00:00:00:00:00:01","name":"s3","priority":"101","eth_type":"0x0806","ipv4_src":"10.0.0.1","ipv4_dst":"10.0.0.2","active":"true","instructions":[{"apply_actions":[{"output":"2"}]}]}' http://{controller_ip}:8080/wm/staticflowentry/json
