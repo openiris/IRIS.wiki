@@ -10,7 +10,7 @@ StaticFlowEntryManger supports the persistent database but you can use this with
 StaticFlowEntryManger starts with DB if you have set DB properly, and starts without DB otherwise. 
 In other words, you don't need to consider the selection of DB support because it checks DB connection when object created and determines DB support automatically.
 
-If you use the DB, all entries is stored in the memory and DB.
+If you use the DB, all entries are stored in the memory and DB.
 So all entries of the DB will be automatically reloaded to the memory after rebooting of the controller.
 And all entries can be loaded to the switches with the reload REST API below REST API list for your convenience.
 
