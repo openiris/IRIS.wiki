@@ -2,6 +2,12 @@
 
 To use firewall, you must use `BasicOFController`. We will assume that the OpenIRIS system is running on 127.0.0.1. To use Firewall REST API, we have used `curl`. 
 
+### Support of database
+Firewall supports the persistent database but you can use this without DB.
+Firewall starts with DB if you have set DB properly, and starts without DB otherwise. 
+In other words, you don't need to consider the selection of DB support because it checks DB connection when object created and determines DB support automatically.
+
+
 ### Build a network topology (linear)
 
 After running OpenIRIS, let's create a linear network topology.
