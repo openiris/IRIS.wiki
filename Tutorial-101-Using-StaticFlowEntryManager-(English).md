@@ -5,19 +5,14 @@ The use of StaticFlowEntryManger is being a bit picky because it requires restri
 But it is possible to do various network tests including muticast. We hope that this tutorial is helpful to your experiment.
 
 
-### Select the support of database
-StaticFlowEntryManger supports the persistent database and you can determine the use of DB. If you use the DB, all entries is stored in the memory and DB.
+### Support of database
+StaticFlowEntryManger supports the persistent database but you can use this without DB.
+StaticFlowEntryManger starts with DB if you have set DB properly, and starts without DB otherwise. 
+In other words, you don't need to consider the selection of DB support because it checks DB connection when object created and determines DB support automatically.
+
+If you use the DB, all entries is stored in the memory and DB.
 So all entries of the DB will be automatically reloaded to the memory after rebooting of the controller.
 And all entries can be loaded to the switches with the reload REST API below REST API list for your convenience.
-
-If you don't want to use a database, set the value of IS_DB_SUPPORT to false.
-
-```
-public class OFMStaticFlowEntryManager extends OFModule implements IStaticFlowEntryService {
-	...
-	public boolean IS_DB_SUPPORT = false;
-	...
-```
 
 
 ### Supported field list
@@ -115,7 +110,7 @@ curl -d '{"switch":"00:00:00:00:00:00:00:01","name":"s3","priority":"101","eth_t
 curl -d '{"switch":"00:00:00:00:00:00:00:01","name":"s4","priority":"101","eth_type":"0x0806","arp_spa":"10.0.0.2","arp_tpa":"10.0.0.1","active":"true","instructions":[{"apply_actions":[{"output":"1"}]}]}' http://{controller_ip}:8080/wm/staticflowentry/json
 ```
 
-If you use OF1.0 switches, you can also use the following rules. 
+For rules of 's3' and 's4', we recommand to use the following rules if you use OF1.0 switches. 
 
 ```
 curl -d '{"switch":"00:00:00:00:00:00:00:01","name":"s3","priority":"101","eth_type":"0x0806","ipv4_src":"10.0.0.1","ipv4_dst":"10.0.0.2","active":"true","instructions":[{"apply_actions":[{"output":"2"}]}]}' http://{controller_ip}:8080/wm/staticflowentry/json
