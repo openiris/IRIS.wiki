@@ -29,6 +29,7 @@ So, the documentation is organized as follows: 'ko' is for Korean readers, 'en' 
     4. REST API Programming Guide ( ko | [en](https://github.com/bjlee72/IRIS/wiki/REST-API-Programming-Guide) )
     5. MongoDB Programming Guide ( ko | [en](https://github.com/bjlee72/IRIS/wiki/MongoDB-Programming-Guide) )
     6. OpenIRIS REST API list ( ko | [en](https://github.com/bjlee72/IRIS/wiki/REST-API-List-(English)) )
+    7. How to define Vendor-specific Messages ( ko | [en](https://github.com/bjlee72/IRIS/wiki/How-to-define-vendor--specific-messages-(English)) )
 
 6. [**IRIS UI**](https://github.com/bjlee72/IRIS/wiki/IRIS-UI)
     1. IRIS UI Programming ( ko | [en](https://github.com/bjlee72/IRIS/wiki/IRIS-UI-Programming-With-AngularJS) | [deprecated](https://github.com/bjlee72/IRIS/wiki/IRIS-UI-Programming) )
