@@ -126,9 +126,9 @@ Result:
 {"result":"Entry deleted: s1"}
 ```
 
-#### reload
+### reload
 
-### reload all static flow entries to switch
+#### reload all static flow entries to switch
 
 API: `/wm/staticflowentry/reload/all/json`
 
