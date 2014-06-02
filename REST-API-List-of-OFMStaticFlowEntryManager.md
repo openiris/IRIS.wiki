@@ -126,11 +126,22 @@ Result:
 {"result":"Entry deleted: s1"}
 ```
 
-### reload static flow entries to switch
+#### reload
 
-API: `/wm/staticflowentry/reload/json`
+### reload all static flow entries to switch
+
+API: `/wm/staticflowentry/reload/all/json`
 
 Result:
 ```
 {"result":"All entries are reloaded to switches."}
+```
+
+#### reload static flow entries to the specific switch
+
+API: `/wm/staticflowentry/reload/{switch}/json`
+
+Result:
+```
+{"result":"Entries are reloaded to switch: 00:00:00:00:00:00:00:01"}
 ```
