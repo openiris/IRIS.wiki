@@ -83,7 +83,15 @@ curl http://{controller_ip}:8080/wm/staticflowentry/clear/00:00:00:00:00:00:00:0
 
 #### Reload
 Loads all entries of memory to switches. This function will be effective when the controller is rebooted and the DB is supported.
+From the OpenIRIS v2.0.11, this API is changed to support the selectional reload.
 
+```
+curl http://{controller_ip}:8080/wm/staticflowentry/reload/all/json
+curl http://{controller_ip}:8080/wm/staticflowentry/reload/00:00:00:00:00:00:00:01/json
+
+```
+
+Below is the obsoleted API.
 ```
 curl http://{controller_ip}:8080/wm/staticflowentry/reload/json
 ```
