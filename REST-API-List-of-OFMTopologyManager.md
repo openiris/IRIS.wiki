@@ -8,6 +8,8 @@ For `op`, `add` and `del` is possible. For `url`, you can input a string starts 
 
 If you specify `del` for `op`, you can remove the callback URL from the IRIS system. 
 
+RESULT: `ok` is everything is fine. Otherwise, error message is received. 
+
 #### get switch cluster 
 
 API: `/wm/topology/switchclusters/json`
