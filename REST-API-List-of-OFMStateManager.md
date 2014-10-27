@@ -123,7 +123,7 @@ Result:
 
 API: `/wm/core/switch/{switchid}/features/json`
 
-NOTE: `all` is possible for `switchid`. In that case, a list that contains all features of all switches are returned. 
+NOTE: `all` is possible for `switchid`. In that case, a list that contains all features of all switches is returned. 
 
 Result:
 ```
