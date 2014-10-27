@@ -171,6 +171,10 @@ Result:
 
 API: `/wm/core/switch/{switchid}/flow/json`
 
+NOTE: This basically returns all flows of input switch. If you want to get matched flows only, use a curl data option. 
+
+Example: `curl -d '{"eth_type":"806","arp_spa":"10.0.0.1","srp_tpa","10.0.0.2"}' http://{controller}:8080/wm/core/switch/{switchid}/flow/json`
+
 Result:
 ```
 {
