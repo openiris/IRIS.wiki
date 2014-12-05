@@ -121,6 +121,8 @@ Result:
 
 Example: `curl -X DELETE -d '{"name":"s1"}' http://{controller}:8080/wm/staticflowentry/json`
 
+Example: `curl http://{controller}:8080/wm/staticflowentry/delete/{name}/json`
+
 Result:
 ```
 {"result":"Entry deleted: s1"}
