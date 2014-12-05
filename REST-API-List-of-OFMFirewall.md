@@ -196,6 +196,7 @@ Result:
 #### delete firewall rule by ruleid
 
 Example: `curl -X DELETE -d '{"ruleid":"{ruleid}"}' http://{controller}:8080/wm/firewall/rules/json`
+Example: `curl http://{controller}:8080/wm/firewall/rules/delete/{ruleid}/json`
 
 Result:
 ```
